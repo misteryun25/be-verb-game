@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Be 動詞練習場</title>
+<meta name="claude:search" content="A practice page for English be verbs (am, is, are, was, were) for young learners around third grade. Kids read a short rule card, play a 20-question adventure quiz where a cat hops across four stages (meadow, forest, beach, boss castle) with three hearts and fish to collect, play a 60-second time-machine race choosing the right be verb, and play a card-matching memory game pairing present and past forms. Bright orange cat-themed design with Chinese instructions and English sentences.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff4e2,#1d1a16);--panel:light-dark(#ffffff,#2a2520);--ink:light-dark(#2a1d12,#fbeedd);--soft:light-dark(#7a5e45,#c9b39b);
+--or:#f2891d;--orD:light-dark(#c4610a,#ffb35c);--teal:light-dark(#0f6e72,#5fd0c9);--tealBg:light-dark(#d7f0ee,#16393a);
+--yel:#ffd23f;--ok:light-dark(#1d8a4b,#5fe08f);--bad:light-dark(#c8371e,#ff7a63);--line:light-dark(#2a1d12,#fbeedd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Noto Sans TC','Baloo 2',sans-serif;overflow-x:clip}
+.en{font-family:'Baloo 2','Noto Sans TC',sans-serif}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--or);color:#2a1d12}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 12px;font-weight:900}
+header p{margin:0;font-size:18px;font-weight:500;max-width:34em}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.rule{background:#fff7ea;border:3px solid #2a1d12;border-radius:16px;padding:10px 14px;color:#2a1d12}
+.rule b{font-family:'Baloo 2';font-size:24px;line-height:1.1;display:block}
+.rule span{font-size:15px}
+.clues{margin-top:12px;font-size:15px;font-weight:700}
+.clues mark{background:#fff7ea;border-radius:8px;padding:2px 8px;margin:2px;display:inline-block;color:#2a1d12}
+.hero svg{width:100%;max-height:330px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav button{flex:none}
+button{font:inherit;font-weight:700;min-height:44px;border-radius:14px;border:3px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+button.go{background:var(--or);color:#2a1d12}
+section[hidden]{display:none}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 20px}
+.card{background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:6px 6px 0 var(--line)}
+.q{font-size:clamp(22px,4vw,32px);font-weight:700;margin:6px 0 18px;line-height:1.3}
+.q .blank{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--or);text-align:center;color:var(--orD)}
+.q .clue{background:var(--yel);color:#2a1d12;border-radius:8px;padding:0 6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.opts button{font-family:'Baloo 2';font-size:26px;min-height:64px}
+.opts button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts button.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--soft);margin-bottom:6px}
+.bar{height:14px;background:var(--tealBg);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.fb{min-height:1.6em;font-weight:700;margin-top:14px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+input[type=text]{font:700 24px 'Baloo 2',sans-serif;padding:8px 14px;border:3px solid var(--line);border-radius:14px;width:9em;background:var(--panel);color:var(--ink)}
+.result{text-align:center}
+.big{font:800 clamp(56px,12vw,96px)/1 'Baloo 2',sans-serif;color:var(--orD)}
+.review{text-align:left;margin-top:18px}
+.review li{margin:6px 0}
+.say{border-width:2px;min-height:44px;padding:4px 12px;font-size:15px}
+.race{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px}
+.stat{display:grid;gap:10px;align-content:start}
+.stat div{background:var(--tealBg);border-radius:16px;padding:10px 14px;font-weight:700}
+.stat b{display:block;font:800 36px/1 'Baloo 2';color:var(--teal)}
+.track{position:relative;height:90px;background:var(--tealBg);border-radius:18px;margin-bottom:16px;overflow:hidden}
+.track .cat{position:absolute;bottom:6px;left:0;width:84px;transition:left .4s}
+.track .fish{position:absolute;right:10px;bottom:22px;width:60px}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mem button{min-height:92px;font:800 clamp(18px,3.4vw,26px)/1.1 'Baloo 2';border-radius:18px;background:var(--or);color:#2a1d12}
+.mem button.open{background:var(--panel);color:var(--ink)}
+.mem button.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.mem button .tag{display:block;font:700 13px 'Noto Sans TC';margin-top:4px}
+.stage{border-radius:18px;padding:12px 16px;margin-bottom:14px;color:#2a1d12;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stage h3{margin:0;font-size:22px}
+.hud{display:flex;gap:14px;font-weight:800;font-size:18px}
+.path{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.stone{aspect-ratio:1;border-radius:50%;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font:800 14px 'Baloo 2';background:var(--panel);position:relative}
+.stone.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.stone.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.stone.here{background:var(--yel);color:#2a1d12;transform:scale(1.15)}
+.stone.boss{border-style:dashed}
+.stone svg{width:120%;position:absolute;bottom:55%}
+.heart{color:var(--bad)}.heart.off{opacity:.25}
+@keyframes hop{50%{transform:translateY(-10px) scale(1.15)}}
+.stone.here svg{animation:hop .5s}
+.teacher{margin-top:24px}
+.teacher summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.teacher ol{columns:2;column-gap:32px}
+.teacher li{break-inside:avoid;margin-bottom:4px}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}.hero{order:-1}.hero svg{max-height:200px}.race{grid-template-columns:minmax(0,1fr)}.stat{grid-template-columns:repeat(3,minmax(0,1fr))}.teacher ol{columns:1}.mem{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>Be 動詞練習場</h1>
+   <p>跟著 Tabi 練習 <b class="en">am / is / are</b>（現在）和 <b class="en">was / were</b>（過去）。先看小卡，再挑戰測驗和遊戲！</p>
+   <div class="rules">
+    <div class="rule"><b class="en">I → am / was</b><span>我</span></div>
+    <div class="rule"><b class="en">he, she, it → is / was</b><span>他、她、它、一個人或一樣東西</span></div>
+    <div class="rule"><b class="en">you, we, they → are / were</b><span>你、我們、他們、兩個以上</span></div>
+    <div class="rule"><b class="en">現在 → am/is/are<br>過去 → was/were</b><span>看時間提示決定</span></div>
+   </div>
+   <div class="clues">現在：<mark class="en">now</mark><mark class="en">today</mark> 過去：<mark class="en">yesterday</mark><mark class="en">last night</mark><mark class="en">last week</mark><mark class="en">... ago</mark></div>
+  </div>
+  <div class="hero" aria-hidden="true">
+   <svg viewBox="0 0 320 300">
+    <ellipse cx="160" cy="282" rx="120" ry="12" fill="#2a1d12" opacity=".18"/>
+    <rect x="40" y="40" width="240" height="120" rx="22" fill="#fff7ea" stroke="#2a1d12" stroke-width="5"/>
+    <text x="160" y="92" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="40" fill="#2a1d12">I am happy.</text>
+    <text x="160" y="140" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="30" fill="#0f6e72">I was sleepy.</text>
+    <path d="M150 160 L160 182 L172 160Z" fill="#fff7ea" stroke="#2a1d12" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M232 262 q50 -10 44 -60 q-4 -22 14 -26" fill="none" stroke="#2a1d12" stroke-width="16" stroke-linecap="round"/>
+    <path d="M232 262 q50 -10 44 -60 q-4 -22 14 -26" fill="none" stroke="#f7a440" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="180" cy="238" rx="68" ry="44" fill="#f7a440" stroke="#2a1d12" stroke-width="5"/>
+    <path d="M140 222 q10 6 0 14 M200 216 q-8 8 2 16" stroke="#c4610a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M100 196 L108 150 L132 176Z M176 176 L196 150 L200 196Z" fill="#f7a440" stroke="#2a1d12" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="150" cy="208" r="52" fill="#f7a440" stroke="#2a1d12" stroke-width="5"/>
+    <path d="M136 166 q14 8 28 0 M140 178 q10 5 20 0" stroke="#c4610a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="132" cy="206" r="7" fill="#2a1d12"/><circle cx="168" cy="206" r="7" fill="#2a1d12"/>
+    <circle cx="134" cy="203" r="2.4" fill="#fff"/><circle cx="170" cy="203" r="2.4" fill="#fff"/>
+    <path d="M146 220 L154 220 L150 226Z" fill="#e0607e"/>
+    <path d="M150 226 q-6 8 -14 4 M150 226 q6 8 14 4" stroke="#2a1d12" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M112 222 l-26 -4 M112 230 l-24 6 M188 222 l26 -4 M188 230 l24 6" stroke="#2a1d12" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="128" cy="276" rx="16" ry="10" fill="#fbd3a0" stroke="#2a1d12" stroke-width="4"/>
+    <ellipse cx="186" cy="278" rx="16" ry="10" fill="#fbd3a0" stroke="#2a1d12" stroke-width="4"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="練習區">
+ <div class="wrap" id="tabs">
+  <button data-t="quiz" class="on">冒險闖關</button>
+  <button data-t="race">遊戲：時光機搶答</button>
+  <button data-t="mem">遊戲：翻牌配對</button>
+ </div>
+</nav>
+
+<main class="band"><div class="wrap">
+
+<section id="quiz">
+ <h2>Tabi 冒險闖關</h2>
+ <p class="sub">20 題、4 個關卡：草地、森林、海邊，最後到魔王城堡打字唸咒語！你有 3 顆愛心，答對收集魚乾，答錯扣一顆愛心。</p>
+ <div class="card" id="qCard"></div>
+ <details class="teacher">
+  <summary>教師專區：題庫與答案（可複製成紙本考卷）</summary>
+  <div class="row" style="margin:8px 0"><button id="copyBank">複製題庫與答案</button><span id="copyMsg" class="sub" style="margin:0"></span></div>
+  <ol id="bankList" class="en"></ol>
+ </details>
+</section>
+
+<section id="race" hidden>
+ <h2>時光機搶答</h2>
+ <p class="sub">60 秒內答越多越好！連續答對有加分，幫 Tabi 走到魚乾那裡。</p>
+ <div class="race">
+  <div class="card">
+   <div class="track"><svg class="cat" id="rCat" viewBox="0 0 90 70"><ellipse cx="50" cy="48" rx="30" ry="18" fill="#f7a440" stroke="#2a1d12" stroke-width="3"/><circle cx="28" cy="34" r="20" fill="#f7a440" stroke="#2a1d12" stroke-width="3"/><path d="M12 24 L14 6 L26 16Z M32 16 L44 6 L44 26Z" fill="#f7a440" stroke="#2a1d12" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="34" r="3" fill="#2a1d12"/><circle cx="34" cy="34" r="3" fill="#2a1d12"/><path d="M78 44 q10 -8 6 -20" stroke="#2a1d12" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+    <svg class="fish" viewBox="0 0 60 30"><path d="M4 15 Q20 0 40 15 Q20 30 4 15Z M40 15 L56 4 L56 26Z" fill="#7fb6c9" stroke="#2a1d12" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="13" r="2.5" fill="#2a1d12"/></svg></div>
+   <div id="rBody"></div>
+  </div>
+  <div class="stat">
+   <div>剩餘時間<b id="rTime">60</b></div>
+   <div>分數<b id="rScore">0</b></div>
+   <div>連續答對<b id="rStreak">0</b></div>
+  </div>
+ </div>
+</section>
+
+<section id="mem" hidden>
+ <h2>翻牌配對</h2>
+ <p class="sub">把「現在」和「過去」配成一對，例如 <b class="en">I am</b> ↔ <b class="en">I was</b>。翻開兩張，一樣的主詞就配對成功！</p>
+ <div class="meta"><span id="mMoves">翻牌次數：0</span><span id="mLeft">剩下 6 對</span><button id="mNew" class="go">重新洗牌</button></div>
+ <div class="mem" id="mGrid"></div>
+ <p class="fb" id="mFb"></p>
+</section>
+
+</div></main>
+<footer>題目為自編練習句，適合國小三年級程度。按 <span class="en">🔊</span> 可以聽英文發音（視裝置而定）。</footer>
+
+<script>
+{
+const BANK=[
+["I ___ a student.","am"],["She ___ my teacher.","is"],["They ___ in the classroom now.","are"],["The cat ___ on the bed now.","is"],
+["We ___ hungry now.","are"],["You ___ my best friend.","are"],["It ___ sunny today.","is"],["My dad ___ at work now.","is"],
+["Tom and Amy ___ happy today.","are"],["I ___ nine years old.","am"],["The books ___ on the desk.","are"],["He ___ tall.","is"],
+["The dogs ___ in the park now.","are"],["I ___ at school now.","am"],["My mom ___ a nurse.","is"],
+["I ___ sick yesterday.","was"],["They ___ at the zoo last Sunday.","were"],["She ___ tired last night.","was"],["We ___ at home yesterday.","were"],
+["It ___ rainy yesterday.","was"],["You ___ late this morning.","were"],["The cake ___ yummy last night.","was"],["My friends ___ at the party yesterday.","were"],
+["He ___ in the library an hour ago.","was"],["I ___ six years old three years ago.","was"],["The birds ___ in the tree yesterday.","were"],
+["Tabi ___ on the sofa last night.","was"],["Ben and I ___ classmates last year.","were"],["The weather ___ cold last week.","was"],["You ___ so funny yesterday!","were"]
+];
+const WHY={am:"主詞是 I，現在用 am",is:"一個人或一樣東西，現在用 is",are:"you 或兩個以上，現在用 are",was:"I 或單數，過去用 was",were:"you 或兩個以上，過去用 were"};
+const OPTS=["am","is","are","was","were"];
+const CLUES=/(now|today|yesterday|last night|last week|last year|last Sunday|this morning|an hour ago|three years ago)/;
+const $=i=>document.getElementById(i);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=(s,fill)=>esc(s).replace("___",`<span class="blank">${fill?esc(fill):"&nbsp;"}</span>`).replace(CLUES,'<span class="clue">$1</span>');
+const speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+
+/* tabs */
+const tabs=[...document.querySelectorAll('#tabs button')];
+const show=t=>{tabs.forEach(b=>b.classList.toggle('on',b.dataset.t===t));['quiz','race','mem'].forEach(id=>$(id).hidden=id!==t);if(t!=='race')stopRace()};
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+
+/* quiz adventure */
+const STAGES=[["草地關","#c6ec9e","選擇題：幫 Tabi 跳過草地上的石頭"],["森林關","#9fd9b4","選擇題：森林裡的貓頭鷹出題了"],["海邊關","#a9dcef","選擇題：抓到魚乾才能過海"],["魔王城堡","#f7b7a3","打字題：自己拼出 be 動詞當咒語，打敗魔王！"]];
+const MINI='<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M6 14 L8 2 L16 9Z M24 9 L32 2 L34 14Z" fill="#f7a440" stroke="#2a1d12" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="20" r="13" fill="#f7a440" stroke="#2a1d12" stroke-width="2.5"/><circle cx="15" cy="19" r="2.2" fill="#2a1d12"/><circle cx="25" cy="19" r="2.2" fill="#2a1d12"/><path d="M18 24 q2 2 4 0" stroke="#2a1d12" stroke-width="2" fill="none"/></svg>';
+let Q,qi,qs,wrongs,answered,hearts,marks;
+const newQuiz=()=>{const p=shuf(BANK).slice(0,20);Q=p.map((x,i)=>({s:x[0],a:x[1],type:i<15?'mc':'type'}));qi=0;qs=0;wrongs=[];hearts=3;marks=[];drawQ()};
+const pathHTML=()=>`<div class="path" aria-label="冒險地圖">${Q.map((q,i)=>`<div class="stone ${marks[i]||''} ${i===qi?'here':''} ${i>=15?'boss':''}">${i===qi?MINI:''}${i+1}</div>`).join('')}</div>`;
+const endScreen=(lost)=>{
+ const stars=qs>=18?3:qs>=14?2:qs>=10?1:0;
+ const msg=lost?"愛心用完了！Tabi 回到起點休息一下，再挑戰一次吧！":stars===3?"打敗魔王！Tabi 抱著一大堆魚乾回家了！":stars===2?"闖關成功！再細心一點就三顆星了！":"闖關成功！看看錯的題目，再挑戰一次會更好！";
+ $('qCard').innerHTML=`<div class="result">${pathHTML()}<div class="sub" style="margin:0">${lost?'闖關失敗':'闖關完成'}・收集魚乾</div><div class="big">${qs} / 20</div><div style="font-size:40px;color:var(--orD)" aria-label="${stars} 顆星">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><p style="font-weight:700">${msg}</p><button class="go" id="again">重新冒險（題目會換）</button>${wrongs.length?`<p style="font-weight:700;margin-top:18px">複習錯的題目：</p><ol class="review en">${wrongs.map(w=>`<li>${fmt(w.s,w.a)} <span style="font-family:'Noto Sans TC';color:var(--soft)">（你寫 ${esc(w.you||'空白')}）</span></li>`).join('')}</ol>`:''}</div>`;
+ $('again').onclick=newQuiz};
+const drawQ=()=>{
+ answered=false;const c=$('qCard');
+ if(hearts<=0)return endScreen(true);
+ if(qi>=Q.length)return endScreen(false);
+ const q=Q[qi],st=STAGES[Math.floor(qi/5)];
+ c.innerHTML=`<div class="stage" style="background:${st[1]}"><div><h3>${st[0]}・第 ${qi%5+1} / 5 題</h3><div style="font-size:15px;font-weight:500">${st[2]}</div></div><div class="hud"><span aria-label="愛心 ${hearts} 顆">${[0,1,2].map(i=>`<span class="heart ${i<hearts?'':'off'}">♥</span>`).join('')}</span><span>魚乾 ${qs}</span></div></div>
+ ${pathHTML()}
+ <div class="row"><div class="q en" id="qText">${fmt(q.s)}</div><button class="say" id="qSay" aria-label="聽句子">🔊 聽</button></div>
+ ${q.type==='mc'?`<div class="opts">${OPTS.map(o=>`<button class="en" data-o="${o}">${o}</button>`).join('')}</div>`:`<form class="row" id="qForm"><label for="qIn" class="sub" style="margin:0">唸出咒語（輸入 be 動詞）：</label><input type="text" id="qIn" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="go">施放！</button></form>`}
+ <p class="fb" id="qFb"></p><div id="qNext"></div>`;
+ $('qSay').onclick=()=>speak(q.s.replace("___",answered?q.a:"blank"));
+ if(q.type==='mc')c.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>check(b.dataset.o,b));
+ else{$('qForm').onsubmit=e=>{e.preventDefault();check($('qIn').value.trim().toLowerCase())};$('qIn').focus()}
+};
+const check=(ans,btn)=>{
+ if(answered)return;answered=true;const q=Q[qi],ok=ans===q.a,fb=$('qFb');
+ if(ok){qs++;marks[qi]='ok'}else{hearts--;marks[qi]='no';wrongs.push({s:q.s,a:q.a,you:ans})}
+ $('qText').innerHTML=fmt(q.s,q.a);
+ if(btn){$('qCard').querySelectorAll('.opts button').forEach(b=>{if(b.dataset.o===q.a)b.classList.add('right');else if(b===btn)b.classList.add('wrong');b.disabled=true})}
+ else $('qForm').querySelectorAll('input,button').forEach(x=>x.disabled=true);
+ const boss=qi>=15;
+ fb.className='fb '+(ok?'ok':'bad');fb.textContent=(ok?(boss?'咒語成功！魔王被打中了！':'答對了！Tabi 拿到一條魚乾。'):`哎呀，少一顆愛心！答案是 ${q.a}。`)+WHY[q.a];
+ const lastInStage=qi%5===4&&qi<19;
+ $('qNext').innerHTML=`<button class="go" id="nx">${hearts<=0?'看結果':qi===19?'看成績':lastInStage?'前往下一關':'跳到下一顆石頭'}</button>`;$('nx').onclick=()=>{qi++;drawQ()};$('nx').focus();
+};
+$('bankList').innerHTML=BANK.map(b=>`<li>${esc(b[0])} <b>(${b[1]})</b></li>`).join('');
+$('copyBank').onclick=async()=>{const t="Be 動詞練習題\n\n"+BANK.map((b,i)=>`${i+1}. ${b[0]}`).join("\n")+"\n\n答案：\n"+BANK.map((b,i)=>`${i+1}. ${b[1]}`).join("  ");try{await navigator.clipboard.writeText(t);$('copyMsg').textContent="已複製，可以貼到 Word 或 Google 文件。"}catch(e){$('copyMsg').textContent="這個瀏覽器不能自動複製，請直接選取下面的題目。"}};
+
+/* race */
+let rT=null,rLeft=60,rScore=0,rStreak=0,rQ=null,rPool=[];
+const stopRace=()=>{if(rT){clearInterval(rT);rT=null}};
+const raceIntro=()=>{$('rBody').innerHTML=`<p class="q" style="font-size:22px">準備好了嗎？看句子裡的<span class="clue">時間提示</span>，選對 be 動詞！</p><button class="go" id="rGo">開始 60 秒挑戰</button>`;$('rGo').onclick=startRace};
+const startRace=()=>{stopRace();rLeft=60;rScore=0;rStreak=0;rPool=[];upd();nextR();rT=setInterval(()=>{rLeft--;upd();if(rLeft<=0)endRace()},1000)};
+const upd=()=>{$('rTime').textContent=rLeft;$('rScore').textContent=rScore;$('rStreak').textContent=rStreak;const tr=$('rCat').parentElement.clientWidth-150;$('rCat').style.left=Math.min(1,rScore/200)*Math.max(0,tr)+'px'};
+const nextR=()=>{if(!rPool.length)rPool=shuf(BANK);rQ=rPool.pop();$('rBody').innerHTML=`<div class="q en">${fmt(rQ[0])}</div><div class="opts">${OPTS.map(o=>`<button class="en" data-o="${o}">${o}</button>`).join('')}</div><p class="fb" id="rFb"></p>`;$('rBody').querySelectorAll('.opts button').forEach(b=>b.onclick=()=>pickR(b))};
+const pickR=b=>{if(!rT)return;const ok=b.dataset.o===rQ[1];$('rBody').querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.o===rQ[1])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+ if(ok){rStreak++;rScore+=10+(rStreak>=3?5:0)}else rStreak=0;upd();
+ const fb=$('rFb');fb.className='fb '+(ok?'ok':'bad');fb.textContent=ok?(rStreak>=3?`連續 ${rStreak} 題！額外 +5`:'答對 +10'):'答案是 '+rQ[1]+'：'+WHY[rQ[1]];
+ setTimeout(()=>{if(rT)nextR()},ok?600:1400)};
+const endRace=()=>{stopRace();upd();$('rBody').innerHTML=`<div class="result"><div class="sub" style="margin:0">時間到！</div><div class="big">${rScore} 分</div><p style="font-weight:700">${rScore>=200?'Tabi 吃到魚乾了！':'再玩一次，幫 Tabi 走到魚乾那裡！'}</p><button class="go" id="rGo">再玩一次</button></div>`;$('rGo').onclick=startRace};
+raceIntro();
+
+/* memory */
+const SUBJ=[["I","am","was"],["You","are","were"],["He","is","was"],["We","are","were"],["It","is","was"],["They","are","were"],["She","is","was"]];
+let mCards,mOpen,mMoves,mDone,mLock;
+const newMem=()=>{const s=shuf(SUBJ).slice(0,6);mCards=shuf(s.flatMap(x=>[{k:x[0],t:x[0]+" "+x[1],tag:"現在"},{k:x[0],t:x[0]+" "+x[2],tag:"過去"}]));mOpen=[];mMoves=0;mDone=new Set();mLock=false;$('mFb').textContent='';drawMem()};
+const drawMem=()=>{$('mGrid').innerHTML=mCards.map((c,i)=>{const up=mOpen.includes(i)||mDone.has(c.k);return `<button data-i="${i}" class="${mDone.has(c.k)?'done':up?'open':''}" aria-label="${up?esc(c.t):'蓋著的牌'}">${up?`${esc(c.t)}<span class="tag">${c.tag}</span>`:'?'}</button>`}).join('');
+ $('mGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>flip(+b.dataset.i));$('mMoves').textContent='翻牌次數：'+mMoves;$('mLeft').textContent='剩下 '+(6-mDone.size)+' 對'};
+const flip=i=>{const c=mCards[i];if(mLock||mDone.has(c.k)||mOpen.includes(i))return;mOpen.push(i);speak(c.t);
+ if(mOpen.length===2){mMoves++;const [a,b]=mOpen.map(x=>mCards[x]);
+  if(a.k===b.k){mDone.add(a.k);mOpen=[];$('mFb').className='fb ok';$('mFb').textContent=`配對成功！${a.k} 現在用 ${SUBJ.find(s=>s[0]===a.k)[1]}，過去用 ${SUBJ.find(s=>s[0]===a.k)[2]}。`;if(mDone.size===6)$('mFb').textContent=`全部完成！你只翻了 ${mMoves} 次。按「重新洗牌」再玩一次。`}
+  else{mLock=true;$('mFb').className='fb bad';$('mFb').textContent='主詞不一樣，再記一下位置！';setTimeout(()=>{mOpen=[];mLock=false;drawMem()},1100)}}
+ drawMem()};
+$('mNew').onclick=newMem;newMem();
+
+newQuiz();
+}
+</script>
+</body>
+</html>
