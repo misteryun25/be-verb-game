@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Be 動詞練習場</title>
 <meta name="description" content="Be 動詞練習場：am / is / are / was / were、There be、名詞單複數與比較級的國小英語闖關遊戲。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +33,25 @@ header p{margin:0;font-size:18px;font-weight:500;max-width:34em}
 .clues mark{background:#fff7ea;border-radius:8px;padding:2px 8px;margin:2px;display:inline-block;color:#2a1d12}
 .hero svg{width:100%;max-height:330px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--line)}
-nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;gap:8px;align-items:center;padding:10px max(5vw,16px);max-width:none}
+#tabs{display:flex;gap:8px;overflow-x:auto;flex:1;padding:4px 0}
+#fs{display:inline-flex;align-items:center;gap:6px;background:var(--yel);color:#2a1d12}
+.full header{display:none}.full main{padding-top:20px}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;z-index:9;max-width:520px;margin:0 auto;background:#2a1d12;color:#fff7ea;border-radius:16px;padding:14px 18px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.chip{font-size:22px;line-height:1.2;padding:8px 16px;min-height:52px}
+.chip small{display:block;font-size:14px;font-weight:500}
+.chip.pick{background:var(--yel);color:#2a1d12;transform:translateY(-3px);box-shadow:0 5px 0 var(--line)}
+.boxes{display:grid;gap:10px}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.box{display:flex;flex-direction:column;align-items:center;min-height:130px;padding:10px 6px;background:var(--tealBg);border-style:dashed}
+.box:disabled{color:var(--ink);border-style:solid;cursor:default}
+.box b{font-size:21px;line-height:1.2}.box small{font-weight:500;font-size:14px}
+.in{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:8px}
+.in i{font-style:normal;background:var(--ok);color:var(--panel);border-radius:8px;padding:1px 8px;font-size:16px;overflow-wrap:anywhere}
+.rowhd{font-weight:700;margin:14px 0 6px;font-size:18px}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.shake{animation:shake .18s 2;border-color:var(--bad)}
+@media(max-width:600px){#fsT{display:none}.box b{font-size:17px}.box{min-height:104px}.c5{grid-template-columns:repeat(3,minmax(0,1fr))}.in i{font-size:14px;padding:1px 6px}.chip{font-size:19px;padding:6px 12px}}
 nav button{flex:none}
 button{font:inherit;font-weight:700;min-height:44px;border-radius:14px;border:3px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 16px;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
@@ -163,11 +183,13 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px
 </header>
 
 <nav aria-label="練習區">
- <div class="wrap" id="tabs">
+ <div class="wrap"><div id="tabs">
   <button data-t="quiz" class="on">冒險闖關</button>
-  <button data-t="race">遊戲：時光機搶答</button>
-  <button data-t="mem">遊戲：翻牌配對</button>
+  <button data-t="sort">分類練習</button>
+  <button data-t="race">時光機搶答</button>
+  <button data-t="mem">翻牌配對</button>
  </div>
+ <button id="fs" aria-label="全螢幕"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="fsT">全螢幕</span></button></div>
 </nav>
 
 <main class="band"><div class="wrap">
@@ -181,6 +203,12 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px
   <div class="row" style="margin:8px 0"><label for="bankSel">題庫：</label><select id="bankSel"></select><button id="copyBank">複製題庫與答案</button><span id="copyMsg" class="sub" style="margin:0"></span></div>
   <ol id="bankList" class="en"></ol>
  </details>
+</section>
+
+<section id="sort" hidden>
+ <h2>分類練習</h2>
+ <p class="sub">把 <b class="en">am / is / are / was / were</b> 分好！先看時間，再看主詞，最後合在一起。</p>
+ <div class="card" id="sCard"></div>
 </section>
 
 <section id="race" hidden>
@@ -210,6 +238,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px
 </section>
 
 </div></main>
+<div id="toast" role="status" hidden></div>
 <footer>題目為自編練習句。適合國小學生。按 <span class="en">🔊</span> 可以聽英文發音（視裝置而定）。</footer>
 
 <script>
@@ -382,7 +411,7 @@ const saveBest=(id,v)=>{if(!(v>(best[id]||0)))return false;best[id]=v;try{localS
 /* ---------- 分頁 ---------- */
 const tabs=[...document.querySelectorAll("#tabs button")];
 let tab="quiz";
-const show=t=>{tab=t;tabs.forEach(b=>b.classList.toggle("on",b.dataset.t===t));["quiz","race","mem"].forEach(id=>$(id).hidden=id!==t);if(t!=="race"&&rT){stopRace();raceIntro()}};
+const show=t=>{tab=t;tabs.forEach(b=>b.classList.toggle("on",b.dataset.t===t));["quiz","sort","race","mem"].forEach(id=>$(id).hidden=id!==t);if(t!=="race"&&rT){stopRace();raceIntro()}};
 tabs.forEach(b=>b.addEventListener("click",()=>show(b.dataset.t)));
 
 /* ---------- 冒險闖關 ---------- */
@@ -504,10 +533,68 @@ const flip=i=>{const c=mCards[i];if(mLock||mDone.has(c.p)||mOpen.includes(i))ret
  drawMem()};
 $("mNew").onclick=newMem;newMem();
 
+/* ---------- 分類練習：am / is / are / was / were 依時間和主詞分類 ---------- */
+const NOWT=[["now","現在"],["right now","就是現在"],["today","今天"]];
+const PAST=[["yesterday","昨天"],["last night","昨晚"],["last week","上星期"],["last Sunday","上星期天"],["two days ago","兩天前"]];
+const ONE=[["he","他"],["she","她"],["it","它"],["my mom","我媽媽"],["the cat","那隻貓"],["Tabi","Tabi"],["my teacher","我的老師"],["the book","那本書"]];
+const MANY=[["you","你、你們"],["we","我們"],["they","他們"],["the dogs","那些狗"],["Tom and Amy","湯姆和艾咪"],["my friends","我的朋友們"],["Ben and I","班和我"]];
+const WHO={I:"I 是「我」",one:"是一個人或一樣東西"};
+const BE_OF={now:{I:"am",one:"is",many:"are"},past:{I:"was",one:"was",many:"were"}};
+const whoWhy=(t,w)=>w==="I"?WHO.I:w==="one"?t+" "+WHO.one:t==="you"?"you 和很多個放一起":t+" 不只一個";
+const LEVELS=[
+ {id:"time",name:"第 1 關：看時間",ask:"這張卡是「現在」還是「過去」？",cols:2,
+  boxes:[["now","現在","例如 now"],["past","過去","例如 yesterday"]],
+  cards:()=>shuf([["am","now"],["is","now"],["are","now"],["was","past"],["were","past"]].map(([t,b])=>({t,b,ex:`${t} 用在${b==="now"?"現在":"過去"}。`}))
+   .concat(shuf(NOWT).slice(0,2).map(([t,zh])=>({t,zh,b:"now",ex:`${t} 是「${zh}」，用 am / is / are。`})),shuf(PAST).slice(0,3).map(([t,zh])=>({t,zh,b:"past",ex:`${t} 是「${zh}」，已經過去了，用 was / were。`}))))},
+ {id:"who",name:"第 2 關：看主詞",ask:"這個主詞要放哪一盒？",cols:3,
+  boxes:[["I","I（我）","am / was"],["one","一個","is / was"],["many","you 和很多個","are / were"]],
+  cards:()=>shuf([{t:"I",zh:"我",b:"I",ex:"I 是「我」，用 am 或 was。"}].concat(shuf(ONE).slice(0,4).map(([t,zh])=>({t,zh,b:"one",ex:`${t} ${WHO.one}，用 is 或 was。`})),shuf(MANY).slice(0,5).map(([t,zh])=>({t,zh,b:"many",ex:`${whoWhy(t,"many")}，用 are 或 were。`}))))},
+ {id:"table",name:"第 3 關：完成表格",ask:"把 be 動詞放進表格，每格放一張。",cols:3,table:1,
+  boxes:["now","past"].flatMap(t=>["I","one","many"].map(w=>[t+"-"+w,{I:"I",one:"he, she, it",many:"you, we, they"}[w],w==="one"?"一個":w==="many"?"你和很多個":"我",BE_OF[t][w]])),
+  cards:()=>shuf(["am","is","are","was","was","were"]).map(t=>({t,be:t,ex:{am:"I 在現在用 am。",is:"一個，在現在用 is。",are:"you 和很多個，在現在用 are。",was:"I 和一個，在過去都用 was。",were:"you 和很多個，在過去用 were。"}[t]}))},
+ {id:"all",name:"第 4 關：時間＋主詞",ask:"先看時間，再看主詞，選出 be 動詞。",cols:5,
+  boxes:OPTS.map(o=>[o,o,"am is are".includes(o)?"現在":"過去"]),
+  cards:()=>{const mk=(tm,w)=>{const s=w==="I"?["I","我"]:shuf(w==="one"?ONE:MANY)[0],x=shuf(tm==="now"?NOWT:PAST)[0],b=BE_OF[tm][w];return {t:s[0]+" ＋ "+x[0],zh:s[1]+" ＋ "+x[1],b,ex:`${x[0]} 是${tm==="now"?"現在":"過去"}，${whoWhy(s[0],w)}，用 ${b}。`}};
+   const out=[],seen=new Set();for(const [t,w] of [["now","I"],["past","I"],["now","one"],["now","one"],["past","one"],["past","one"],["now","many"],["now","many"],["past","many"],["past","many"]]){let c;do c=mk(t,w);while(seen.has(c.t));seen.add(c.t);out.push(c)}return shuf(out)}}
+];
+let sL=null,sC,sSel,sBad;
+const sortMenu=()=>{sL=null;$("sCard").innerHTML=`<div class="routes">${LEVELS.map(l=>`<button class="route" data-s="${l.id}"><b>${l.name}</b><span>${l.ask}</span><em>${best["sort_"+l.id]?"最佳 "+"★".repeat(best["sort_"+l.id])+"☆".repeat(3-best["sort_"+l.id]):"還沒玩過"}</em></button>`).join("")}</div>`;
+ $("sCard").querySelectorAll(".route").forEach(b=>b.onclick=()=>startSort(b.dataset.s))};
+const startSort=id=>{sL=LEVELS.find(l=>l.id===id);sC=sL.cards();sSel=0;sBad=0;drawSort();$("sort").scrollIntoView({block:"start"})};
+const boxHTML=b=>{const inn=sC.filter(c=>c.in===b[0]);return `<button class="box" data-b="${esc(b[0])}" ${sL.table&&inn.length?"disabled":""}><b class="en">${esc(b[1])}</b><small>${esc(b[2])}</small><span class="in en">${inn.map(c=>`<i>${esc(c.t)}</i>`).join("")}</span></button>`};
+const drawSort=(msg="",ok=true)=>{
+ const left=sC.filter(c=>!c.in).length,bx=sL.boxes;
+ $("sCard").innerHTML=`<div class="meta"><span>${sL.name}</span><span>剩下 ${left} 張</span></div><div class="ask">${sL.ask}點一張卡，再點要放的盒子。</div>
+ <div class="chips">${sC.map((c,i)=>c.in?"":`<button class="chip en ${i===sSel?"pick":""}" data-c="${i}" aria-pressed="${i===sSel}">${esc(c.t)}${c.zh&&c.zh!==c.t?`<small>${esc(c.zh)}</small>`:""}</button>`).join("")}</div>
+ ${left?"":sortEnd()}<p class="fb ${ok?"ok":"bad"}" id="sFb" aria-live="polite">${esc(msg)}</p>
+ ${sL.table?`<div class="rowhd">現在（now）</div><div class="boxes c3">${bx.slice(0,3).map(boxHTML).join("")}</div><div class="rowhd">過去（yesterday）</div><div class="boxes c3">${bx.slice(3).map(boxHTML).join("")}</div>`:`<div class="boxes c${sL.cols}">${bx.map(boxHTML).join("")}</div>`}
+ <button class="quiet" id="sQuit" style="margin-top:12px">選別的關卡</button>`;
+ $("sCard").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sSel=+b.dataset.c;speak(sC[sSel].t.replace(" ＋ ",", "));drawSort()});
+ $("sCard").querySelectorAll(".box").forEach(b=>b.onclick=()=>putCard(b.dataset.b,b));
+ $("sQuit").onclick=sortMenu;
+ if(!left){$("sAgain").onclick=()=>startSort(sL.id);const k=LEVELS.indexOf(sL)+1;$("sNext").onclick=()=>k<LEVELS.length?startSort(LEVELS[k].id):sortMenu()}};
+const putCard=(id,el)=>{const c=sC[sSel];if(!c||c.in)return;
+ const right=sL.table?sL.boxes.find(b=>b[0]===id)[3]===c.be:c.b===id;
+ if(right){c.in=id;sSel=sC.findIndex(x=>!x.in);if(sSel<0)saveBest("sort_"+sL.id,sortStars());drawSort("答對了！"+c.ex)}
+ else{sBad++;const fb=$("sFb");fb.className="fb bad";fb.textContent="再想一想！"+c.ex;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}};
+const sortStars=()=>sBad===0?3:sBad<=2?2:1;
+const sortEnd=()=>{const s=sortStars();return `<div class="result"><div style="font-size:44px;color:var(--orD);line-height:1.2" aria-label="${s} 顆星">${"★".repeat(s)}${"☆".repeat(3-s)}</div><p style="font-weight:700;margin:4px 0 12px">${sBad?`全部分好了！放錯 ${sBad} 次，再試一次看看能不能全對。`:"全部分好了，一次都沒錯！Tabi 給你一條大魚乾！"}</p><div class="row" style="justify-content:center"><button class="go" id="sNext">${sL===LEVELS[LEVELS.length-1]?"回到關卡":"下一關"}</button><button id="sAgain">再玩一次</button></div></div>`};
+sortMenu();
+
+/* ---------- 全螢幕 ---------- */
+const root=document.documentElement,fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+let tT;const toast=t=>{const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(tT);tT=setTimeout(()=>e.hidden=true,6000)};
+const fsFail=()=>toast("這個瀏覽器不能直接開全螢幕。iPhone 請按「分享」→「加入主畫面」，再從主畫面打開。");
+$("fs").onclick=async()=>{try{
+ if(fsEl())return void await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+ const f=root.requestFullscreen||root.webkitRequestFullscreen;if(!f)return fsFail();await f.call(root)}catch(e){fsFail()}};
+const fsSync=()=>{const on=!!fsEl();root.classList.toggle("full",on);$("fsT").textContent=on?"離開全螢幕":"全螢幕";$("fs").setAttribute("aria-label",on?"離開全螢幕":"全螢幕");scrollTo(0,0)};
+["fullscreenchange","webkitfullscreenchange"].forEach(n=>document.addEventListener(n,fsSync));
+
 /* 電腦可用數字鍵 1～5 作答 */
 document.addEventListener("keydown",e=>{
  if(!/^[1-5]$/.test(e.key)||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT/.test(e.target.tagName))return;
- const box=tab==="quiz"?$("qCard"):tab==="race"?$("rBody"):null;const b=box&&box.querySelectorAll(".opts button")[+e.key-1];if(b&&!b.disabled)b.click()});
+ const box=tab==="quiz"?$("qCard"):tab==="race"?$("rBody"):tab==="sort"?$("sCard"):null;const b=box&&box.querySelectorAll(".opts button,.box")[+e.key-1];if(b&&!b.disabled)b.click()});
 
 menu();
 }
