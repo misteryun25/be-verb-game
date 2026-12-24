@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Be 動詞練習場</title>
-<meta name="description" content="Be 動詞練習場：am / is / are / was / were、There be、名詞單複數與比較級的闖關遊戲，國小基礎到國中進階。">
+<meta name="description" content="Be 動詞練習場：am / is / are / was / were、There be、名詞單複數與比較級的國小英語闖關遊戲。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -120,7 +120,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px
  <div class="wrap">
   <div>
    <h1>Be 動詞練習場</h1>
-   <p>跟著 Tabi 練習 <b class="en">am / is / are</b>（現在）和 <b class="en">was / were</b>（過去）。國小從基礎路線開始，國中挑戰「闖關島」進階路線：There be、單複數、比較級都在裡面！</p>
+   <p>跟著 Tabi 練習 <b class="en">am / is / are</b>（現在）和 <b class="en">was / were</b>（過去）。先走熱身路線，再到「闖關島」挑戰更多題目！</p>
    <div class="rules">
     <div class="rule"><b class="en">I → am / was</b><span>我</span></div>
     <div class="rule"><b class="en">he, she, it → is / was</b><span>他、她、它、一個人或一樣東西</span></div>
@@ -128,12 +128,12 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px
     <div class="rule"><b class="en">現在 → am/is/are<br>過去 → was/were</b><span>看時間提示決定</span></div>
    </div>
    <div class="clues">現在：<mark class="en">now</mark><mark class="en">today</mark> 過去：<mark class="en">yesterday</mark><mark class="en">last night</mark><mark class="en">last week</mark><mark class="en">... ago</mark></div>
-   <details class="more"><summary>進階規則小卡（國中）</summary>
+   <details class="more"><summary>闖關島小卡</summary>
    <div class="rules" style="margin-top:4px">
-    <div class="rule"><b>就近原則</b><span>There be、either…or、neither…nor 看最近的名詞</span></div>
-    <div class="rule"><b>不可數名詞</b><span>news、bread、homework、money 都當單數</span></div>
-    <div class="rule"><b class="en">There is / are</b><span>There is a ＋單數；There are some ＋複數；否定用 isn't a、aren't any</span></div>
-    <div class="rule"><b>比較級 ＋ than</b><span>long → longer；big → bigger；easy → easier；nice → nicer；長字用 more；good → better</span></div>
+    <div class="rule"><b class="en">There is / are</b><span>有一個用 There is；有很多個用 There are</span></div>
+    <div class="rule"><b class="en">cat → cats</b><span>很多個要加 s；box → boxes；baby → babies</span></div>
+    <div class="rule"><b class="en">child → children</b><span>特別的字：man → men、foot → feet、tooth → teeth</span></div>
+    <div class="rule"><b class="en">big → bigger</b><span>兩個比一比，加 er 和 than</span></div>
    </div></details>
   </div>
   <div class="hero" aria-hidden="true">
@@ -210,11 +210,11 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px
 </section>
 
 </div></main>
-<footer>題目為自編練習句。基礎路線適合國小三年級，進階路線適合國中。按 <span class="en">🔊</span> 可以聽英文發音（視裝置而定）。</footer>
+<footer>題目為自編練習句。適合國小學生。按 <span class="en">🔊</span> 可以聽英文發音（視裝置而定）。</footer>
 
 <script>
 {
-/* ========== 題庫：基礎（原「Be 動詞練習場」） [句子, 答案] ========== */
+/* ========== 題庫：熱身 [句子, 答案] ========== */
 const BANK=[
 ["I ___ a student.","am"],["She ___ my teacher.","is"],["They ___ in the classroom now.","are"],["The cat ___ on the bed now.","is"],
 ["We ___ hungry now.","are"],["You ___ my best friend.","are"],["It ___ sunny today.","is"],["My dad ___ at work now.","is"],
@@ -226,159 +226,119 @@ const BANK=[
 ["Tabi ___ on the sofa last night.","was"],["Ben and I ___ classmates last year.","were"],["The weather ___ cold last week.","was"],["You ___ so funny yesterday!","were"]
 ];
 
-/* ========== 題庫：進階（原「Be動詞闖關島」） ========== */
-const BE = [ // [句子(___為空格), 答案, 中文, 解說]  選項固定為 am/is/are/was/were
- ["One of my classmates ___ from Canada.","is","我的一位同學來自加拿大。","one of ＋複數名詞：真正的主詞是 one（一個），用 is。"],
- ["The number of students in our class ___ thirty.","is","我們班的學生人數是三十人。","the number of（…的數目）主詞是 number，單數用 is。"],
- ["A number of students ___ absent yesterday.","were","昨天有許多學生缺席。","a number of = many（許多），複數；yesterday 是過去式 → were。"],
- ["Either you or Tom ___ going to clean the classroom.","is","你或湯姆要打掃教室。","either A or B 用「就近原則」，看最靠近的 Tom（單數）→ is。"],
- ["Neither Tom nor his parents ___ at home now.","are","湯姆和他父母現在都不在家。","neither A nor B 就近原則，看 parents（複數）→ are。"],
- ["Not only the students but also the teacher ___ excited.","is","不只學生，連老師也很興奮。","not only A but also B 就近原則，看 the teacher → is。"],
- ["There ___ a pen and two notebooks in my bag.","is","我的包包裡有一支筆和兩本筆記本。","There be 就近原則：最靠近的是 a pen（單數）→ is。"],
- ["There ___ two notebooks and a pen in my bag.","are","我的包包裡有兩本筆記本和一支筆。","There be 就近原則：最靠近的是 two notebooks（複數）→ are。"],
- ["Every boy and girl in the class ___ ready.","is","班上每個男孩和女孩都準備好了。","every A and B 強調「每一個」，當單數 → is。"],
- ["The news ___ so surprising that everyone stopped talking.","was","那則新聞令人驚訝到大家都停止說話。","news 雖然有 s，卻是不可數名詞（單數）；stopped 是過去式 → was。"],
- ["My pants ___ too long, so I can't wear them.","are","我的褲子太長了，所以我不能穿。","pants、jeans、glasses、scissors 永遠是複數形 → are。"],
- ["The police ___ looking for the thief.","are","警方正在尋找小偷。","police 是集合名詞，永遠當複數 → are。"],
- ["Ten dollars ___ not enough for the movie ticket.","is","十塊錢不夠買電影票。","金額、時間、距離當作「一個整體」，用單數 → is。"],
- ["Some of the water in the bottle ___ gone.","is","瓶子裡的水有一些不見了。","some of 看後面的名詞：water 不可數 → is。"],
- ["Some of the books on the shelf ___ mine.","are","書架上有些書是我的。","some of 看後面的名詞：books 複數 → are。"],
- ["Each of the students ___ given a gift last Friday.","was","上週五每位學生都拿到一份禮物。","each of ＋複數名詞，主詞是 each（單數）；last Friday 過去 → was。"],
- ["Jenny, together with her friends, ___ at the zoo last weekend.","was","上週末珍妮和她的朋友在動物園。","together with / with / as well as 不影響主詞，主詞是 Jenny；過去 → was。"],
- ["Where ___ you and your brother when the typhoon came?","were","颱風來時你和你弟弟在哪裡？","you and your brother 是複數；came 是過去 → were。"],
- ["Reading comic books ___ my favorite hobby.","is","看漫畫是我最喜歡的嗜好。","動名詞（V-ing）當主詞，視為單數 → is。"],
- ["How much ___ these socks?","are","這些襪子多少錢？","these socks 是複數 → are。"],
- ["How much ___ this pair of socks?","is","這雙襪子多少錢？","a pair of / this pair of 看 pair（一雙）→ is。"],
- ["The furniture in the new house ___ very expensive.","is","新房子裡的家具很貴。","furniture（家具）是不可數名詞 → is。"],
- ["Both Amy and her sister ___ good at math.","are","艾咪和她姊姊都擅長數學。","both A and B 一定是兩者，複數 → are。"],
- ["The rich ___ not always happy.","are","有錢人不一定快樂。","the ＋形容詞 = 一群人（the rich = rich people），複數 → are。"],
- ["___ there any bread left in the kitchen?","Is","廚房裡還有麵包嗎？","bread 是不可數名詞，There be 疑問句用 Is。"],
- ["___ there any eggs in the fridge?","Are","冰箱裡有蛋嗎？","eggs 是複數 → Are。"],
- ["When I called you last night, you ___ not at home.","were","我昨晚打給你時，你不在家。","you 不論單複數都用 were（過去式）。"],
- ["Mathematics ___ the subject I like best.","is","數學是我最喜歡的科目。","mathematics、physics 字尾有 s，但是科目名稱，當單數 → is。"],
+/* ========== 題庫：闖關島（國小版） ========== */
+const BE = [ // [句子, 答案, 中文, 解說]
+ ["Amy and I ___ good friends.","are","艾咪和我是好朋友。","Amy and I 是兩個人，用 are。"],
+ ["This ___ my new bike.","is","這是我的新腳踏車。","this（這個）是一個，用 is。"],
+ ["These ___ my toys.","are","這些是我的玩具。","these（這些）是很多個，用 are。"],
+ ["That ___ a big tree.","is","那是一棵大樹。","that（那個）是一個，用 is。"],
+ ["Those ___ my shoes.","are","那些是我的鞋子。","those（那些）是很多個，用 are。"],
+ ["My sister ___ ten years old.","is","我姊姊十歲。","my sister 是一個人，用 is。"],
+ ["My hands ___ clean now.","are","我的手現在很乾淨。","hands 是兩隻手，用 are。"],
+ ["I ___ not hungry.","am","我不餓。","I 用 am，後面加 not 表示「不」。"],
+ ["___ you a student?","Are","你是學生嗎？","問問題時 be 動詞搬到前面，you 用 Are。"],
+ ["___ he your brother?","Is","他是你弟弟嗎？","問問題時 be 動詞搬到前面，he 用 Is。"],
+ ["Where ___ my pencil?","is","我的鉛筆在哪裡？","my pencil 是一枝，用 is。"],
+ ["Where ___ my socks?","are","我的襪子在哪裡？","socks 有 s，是兩隻以上，用 are。"],
+ ["How old ___ you?","are","你幾歲？","you 用 are。"],
+ ["What ___ your name?","is","你叫什麼名字？","your name 是一個名字，用 is。"],
+ ["My grandpa ___ a teacher many years ago.","was","我爺爺很多年前是老師。","many years ago 是過去，一個人用 was。"],
+ ["The boys ___ at the pool yesterday.","were","男孩們昨天在游泳池。","yesterday 是過去，boys 很多人用 were。"],
+ ["I ___ at the beach last Sunday.","was","我上星期天在海邊。","last Sunday 是過去，I 用 was。"],
+ ["We ___ very happy last night.","were","我們昨晚很開心。","last night 是過去，we 用 were。"]
 ];
 
 const THERE = [ // [句子, 答案, 中文, 解說, 選項]
- ["There ___ a rug on the floor.","is","地板上有一塊地毯。","a rug 是單數 → There is（縮寫 There's）。",["is","are","isn't","aren't"]],
- ["There ___ three books on the shelf.","are","書架上有三本書。","three books 是複數 → There are。",["is","are","isn't","aren't"]],
- ["There ___ some paintings in the living room.","are","客廳裡有一些畫。","some ＋複數名詞 paintings → There are。",["is","are","isn't","aren't"]],
- ["There ___ some cushions on the armchair.","are","扶手椅上有一些靠墊。","cushions 是複數 → There are。",["is","are","isn't","aren't"]],
- ["There ___ a cushion on the armchair.","isn't","扶手椅上沒有靠墊。","中文是「沒有」，a cushion 是單數 → There isn't a…。",["is","are","isn't","aren't"]],
- ["There ___ any paintings on the wall.","aren't","牆上沒有任何畫。","any 用在否定句，paintings 是複數 → There aren't any…。",["is","are","isn't","aren't"]],
- ["There ___ a fireplace in the room.","isn't","房間裡沒有壁爐。","「沒有」＋單數 a fireplace → There isn't a…。",["is","are","isn't","aren't"]],
- ["There ___ any curtains in the room.","aren't","房間裡沒有任何窗簾。","curtains 複數＋any 否定 → There aren't any…。",["is","are","isn't","aren't"]],
- ["There ___ any juice in the glass.","isn't","杯子裡沒有任何果汁。","陷阱！juice 不可數，當單數 → There isn't any juice。",["is","are","isn't","aren't"]],
- ["There ___ some milk in the pitcher.","is","水壺裡有一些牛奶。","milk 不可數，即使有 some 也用 is。",["is","are","isn't","aren't"]],
- ["There ___ a vase and some flowers on the coffee table.","is","茶几上有一個花瓶和一些花。","就近原則：最靠近的是 a vase（單數）→ is。",["is","are","isn't","aren't"]],
- ["There ___ two teddy bears and a doll on the sofa.","are","沙發上有兩隻泰迪熊和一個娃娃。","就近原則：最靠近的是 two teddy bears（複數）→ are。",["is","are","isn't","aren't"]],
- ["___ there any books on the coffee table?","Are","茶几上有書嗎？","疑問句把 Be 動詞移到句首；books 複數 → Are there any…?",["Is","Are","Isn't","Am"]],
- ["___ there a TV in your bedroom?","Is","你的臥室裡有電視嗎？","a TV 單數 → Is there a…?",["Is","Are","Am","Do"]],
- ["There ___ a lot of people at the party last night.","were","昨晚的派對有很多人。","people 是複數，last night 是過去 → There were。",["is","are","was","were"]],
- ["There ___ any knives in the drawer yesterday.","weren't","昨天抽屜裡沒有任何刀子。","knife → knives 複數；yesterday 過去否定 → There weren't any…。",["isn't","aren't","wasn't","weren't"]],
+ ["There ___ a cat on the sofa.","is","沙發上有一隻貓。","a cat 是一隻，用 There is。",["is","are","am"]],
+ ["There ___ two dogs in the park.","are","公園裡有兩隻狗。","two dogs 是兩隻，用 There are。",["is","are","am"]],
+ ["There ___ a book on the desk.","is","書桌上有一本書。","a book 是一本，用 There is。",["is","are","am"]],
+ ["There ___ three books on the shelf.","are","書架上有三本書。","three books 是三本，用 There are。",["is","are","am"]],
+ ["There ___ an apple in the bag.","is","袋子裡有一顆蘋果。","an apple 是一顆，用 There is。",["is","are","am"]],
+ ["There ___ five birds in the tree.","are","樹上有五隻鳥。","five birds 是五隻，用 There are。",["is","are","am"]],
+ ["There ___ many students in the classroom.","are","教室裡有很多學生。","many 是很多，用 There are。",["is","are","am"]],
+ ["There ___ some flowers in the garden.","are","花園裡有一些花。","flowers 有 s，不只一朵，用 There are。",["is","are","am"]],
+ ["There ___ some milk in the cup.","is","杯子裡有一些牛奶。","milk 不能一個一個數，用 There is。",["is","are","am"]],
+ ["There ___ a dog in the house.","isn't","房子裡沒有狗。","中文是「沒有」，a dog 是一隻，用 isn't。",["is","isn't","aren't"]],
+ ["There ___ any pens in the box.","aren't","盒子裡沒有筆。","中文是「沒有」，pens 有 s，用 aren't。",["are","isn't","aren't"]],
+ ["___ there a bathroom here?","Is","這裡有洗手間嗎？","問問題時 be 動詞搬到前面，a bathroom 是一間，用 Is。",["Is","Are","Am"]],
+ ["___ there any eggs in the box?","Are","盒子裡有蛋嗎？","eggs 有 s，用 Are 來問。",["Is","Are","Am"]],
+ ["There ___ a cake on the table yesterday.","was","昨天桌上有一個蛋糕。","yesterday 是過去，a cake 是一個，用 was。",["is","was","were"]],
+ ["There ___ many people at the zoo last Sunday.","were","上星期天動物園有很多人。","last Sunday 是過去，很多人用 were。",["are","was","were"]]
 ];
 
-const PL = [ // [單數, 答案, 選項(4), 規則]
- ["wife","wives",["wifes","wives","wifs","wivies"],"字尾 fe → 改成 ves：wife → wives。"],
- ["thief","thieves",["thiefs","thieves","thiefes","theives"],"字尾 f → 改成 ves：thief → thieves。"],
- ["wolf","wolves",["wolfs","wolves","wolfes","wolvs"],"字尾 f → 改成 ves：wolf → wolves。"],
- ["half","halves",["halfs","halves","halfes","halvs"],"字尾 f → 改成 ves：half → halves。"],
- ["roof","roofs",["roofs","rooves","roofes","roovs"],"例外！roof、chief、belief 直接加 s。"],
- ["belief","beliefs",["beliefs","believes","beliefes","beliefies"],"例外！belief → beliefs（believes 是動詞「相信」）。"],
- ["hero","heroes",["heros","heroes","heroies","heroen"],"hero、potato、tomato 字尾 o → 加 es。"],
- ["zoo","zoos",["zoos","zooes","zoies","zoo"],"母音＋o（zoo、radio、kangaroo）→ 直接加 s。"],
- ["radio","radios",["radios","radioes","radies","radio"],"母音＋o → 直接加 s。"],
- ["monkey","monkeys",["monkies","monkeys","monkeies","monkeyes"],"母音（e）＋y → 直接加 s，不改 ies！"],
- ["dictionary","dictionaries",["dictionarys","dictionaries","dictionaryes","dictionarise"],"子音（r）＋y → 去 y 加 ies。"],
- ["fly","flies",["flys","flies","flyes","flise"],"子音（l）＋y → 去 y 加 ies。"],
- ["stomach","stomachs",["stomaches","stomachs","stomachies","stomach"],"陷阱！ch 唸 /k/ 時只加 s（stomach、monarch）。"],
- ["policeman","policemen",["policemans","policemen","policesmen","policemens"],"字尾 man → men：policeman → policemen。"],
- ["German","Germans",["Germen","Germans","Germanes","German"],"例外！German（德國人）不是 man 結尾的複合字 → Germans。"],
- ["Japanese","Japanese",["Japaneses","Japanese","Japanesies","Japanesemen"],"Japanese、Chinese、Taiwanese 單複數同形。"],
- ["ox","oxen",["oxes","oxen","oxs","oxi"],"不規則變化：ox → oxen（跟 child → children 同類）。"],
- ["goose","geese",["gooses","geese","geeses","goosen"],"不規則變化：oo → ee，goose → geese。"],
- ["mouse","mice",["mouses","mice","mices","meese"],"不規則變化：mouse → mice。"],
- ["deer","deer",["deers","deer","deeres","dear"],"deer、sheep 單複數同形。"],
- ["information","不可數，沒有複數",["informations","不可數，沒有複數","informationes","informaties"],"information 是不可數名詞，不能加 s；要數就說 two pieces of information。"],
- ["furniture","不可數，沒有複數",["furnitures","不可數，沒有複數","furniturs","furnituries"],"furniture 不可數；說 a piece of furniture。"],
- ["homework","不可數，沒有複數",["homeworks","不可數，沒有複數","homeworkes","homeworkies"],"homework 不可數，作業再多也不加 s。"],
- ["advice","不可數，沒有複數",["advices","不可數，沒有複數","advicies","advise"],"advice（建議）不可數；advise 是動詞。"],
+const PL = [ // [單數, 複數, 選項, 解說]
+ ["cat","cats",["cats","cates","caties"],"大部分的字直接加 s。"],
+ ["book","books",["books","bookes","bookies"],"大部分的字直接加 s。"],
+ ["bus","buses",["buss","buses","busies"],"字尾是 s，加 es。"],
+ ["box","boxes",["boxs","boxes","boxies"],"字尾是 x，加 es。"],
+ ["watch","watches",["watchs","watches","watchies"],"字尾是 ch，加 es。"],
+ ["dish","dishes",["dishs","dishes","dishies"],"字尾是 sh，加 es。"],
+ ["baby","babies",["babys","babies","babyes"],"字尾是 y，前面是 b，把 y 改成 ies。"],
+ ["story","stories",["storys","stories","storyes"],"字尾是 y，前面是 r，把 y 改成 ies。"],
+ ["monkey","monkeys",["monkeys","monkies","monkeyes"],"y 前面是 e，直接加 s 就好。"],
+ ["toy","toys",["toys","toies","toyes"],"y 前面是 o，直接加 s 就好。"],
+ ["tomato","tomatoes",["tomatos","tomatoes","tomaties"],"tomato 要加 es。"],
+ ["child","children",["childs","children","childes"],"特別的字：child 變成 children。"],
+ ["man","men",["mans","men","manes"],"特別的字：man 把 a 改成 e。"],
+ ["woman","women",["womans","women","womanes"],"特別的字：woman 把 a 改成 e。"],
+ ["foot","feet",["foots","feet","feets"],"特別的字：oo 改成 ee。"],
+ ["tooth","teeth",["tooths","teeth","teeths"],"特別的字：oo 改成 ee。"],
+ ["mouse","mice",["mouses","mice","mices"],"特別的字：mouse 變成 mice。"],
+ ["sheep","sheep",["sheeps","sheep","sheepes"],"特別的字：sheep 一隻和很多隻都一樣。"]
 ];
 
-const NOUN = [ // [句子, 答案, 選項(4), 中文, 解說]
- ["There are three ___ on the hill.","sheep",["sheep","sheeps","sheepes","a sheep"],"山丘上有三隻羊。","sheep 單複數同形，沒有 sheeps。"],
- ["Grandpa grows many ___ in his garden.","tomatoes",["tomatoes","tomatos","tomato","tomatoies"],"爺爺在花園種了很多番茄。","many 後接複數；tomato → tomatoes（加 es）。"],
- ["Can you give me some ___ about learning English?","advice",["advice","advices","an advice","advise"],"你可以給我一些學英文的建議嗎？","advice 不可數，不加 s 也不加 an；advise 是動詞。"],
- ["I bought two ___ of bread this morning.","loaves",["loaves","loafs","loaf","breads"],"我今天早上買了兩條麵包。","bread 不可數，用 loaf（條）來數；loaf → loaves。"],
- ["How many ___ are there in your family?","people",["people","peoples","person","peoplies"],"你家有幾個人？","How many 後接複數；person 的複數是 people。"],
- ["We need five ___ of paper for the art class.","pieces",["pieces","piece","papers","peaces"],"美術課我們需要五張紙。","paper（紙）不可數，用 piece 來數；五張要用複數 pieces。"],
- ["The dentist said two of my ___ need to be checked.","teeth",["teeth","tooths","tooth","teeths"],"牙醫說我有兩顆牙要檢查。","two of my ＋複數；tooth → teeth。"],
- ["There isn't much ___ in the fridge.","juice",["juice","juices","a juice","juicies"],"冰箱裡沒有多少果汁。","much 後接不可數名詞，juice 不加 s。"],
- ["There aren't many ___ in this small town.","factories",["factories","factorys","factory","factoryes"],"這個小鎮沒有很多工廠。","子音＋y → 去 y 加 ies：factory → factories。"],
- ["One of the ___ in my class is from Japan.","girls",["girls","girl","girl's","girles"],"我班上有一個女生來自日本。","one of the 後面一定接複數名詞。"],
- ["Each ___ in our school has a locker.","student",["student","students","student's","studentes"],"我們學校每位學生都有一個置物櫃。","each 後面直接接單數名詞。"],
- ["Each of the ___ has a name tag.","students",["students","student","student's","studentes"],"每位學生都有一個名牌。","each of the 後面要接複數名詞，但動詞用單數 has。"],
- ["These ___ are nurses from the city hospital.","women",["women","womans","woman","womens"],"這些女士是市立醫院的護理師。","These 後接複數；woman → women。"],
- ["Our cat caught two ___ last night.","mice",["mice","mouses","mouse","mices"],"我們的貓昨晚抓到兩隻老鼠。","mouse → mice（不規則）。"],
- ["Many ___ come to Taiwan on vacation every year.","Japanese",["Japanese","Japaneses","Japanese's","Japanesemen"],"每年有很多日本人來台灣度假。","Japanese（日本人）單複數同形。"],
- ["Mom bought a dozen ___ at the market.","eggs",["eggs","egg","egges","eggs's"],"媽媽在市場買了一打蛋。","a dozen（一打＝12個）後面接複數名詞。"],
- ["Three ___ of milk, please.","glasses",["glasses","glass","glasss","milks"],"請給我三杯牛奶。","milk 不可數，用 glass（杯）來數；glass → glasses（字尾 s 加 es）。"],
- ["We have a lot of ___ today.","homework",["homework","homeworks","a homework","homeworkes"],"我們今天有很多作業。","homework 不可數，再多也不加 s。"],
- ["Two ___ were hiding under the bridge.","thieves",["thieves","thiefs","thief","thiefes"],"兩個小偷躲在橋下。","thief → thieves（字尾 f 改 ves）。"],
- ["Ten ___ were walking along the river.","geese",["geese","gooses","goose","geeses"],"十隻鵝沿著河邊走。","goose → geese（不規則）。"],
- ["We saw five ___ in the forest.","deer",["deer","deers","deeres","dear"],"我們在森林裡看到五隻鹿。","deer 單複數同形。"],
- ["I don't have any ___ with me right now.","money",["money","moneys","a money","monies"],"我現在身上沒帶錢。","money 不可數，any money 不加 s。"],
- ["Look at these ___. They are from our trip to Japan.","photos",["photos","photoes","photo","photies"],"看這些照片，是我們去日本旅行拍的。","photo 是例外，直接加 s。"],
- ["The new house has many ___ of furniture.","pieces",["pieces","piece","furnitures","peaces"],"新房子有很多件家具。","furniture 不可數，用 pieces of furniture 來數。"],
+const NOUN = [ // [句子, 答案, 選項, 中文, 解說]
+ ["I have two ___.","dogs",["dog","dogs","a dog"],"我有兩隻狗。","two 是兩個，名詞要加 s。"],
+ ["She has a ___.","cat",["cat","cats","two cats"],"她有一隻貓。","a 是一個，後面不加 s。"],
+ ["I can see three ___.","birds",["bird","birds","a bird"],"我看到三隻鳥。","three 是三個，名詞要加 s。"],
+ ["This is an ___.","egg",["egg","eggs","two eggs"],"這是一顆蛋。","an 是一個，後面不加 s。"],
+ ["There are three ___ on the hill.","sheep",["sheep","sheeps","a sheep"],"山丘上有三隻羊。","sheep 一隻和很多隻都一樣，不加 s。"],
+ ["How many ___ do you have?","pencils",["pencil","pencils","a pencil"],"你有幾枝鉛筆？","How many 後面的名詞要加 s。"],
+ ["Grandpa has many ___ in his garden.","tomatoes",["tomato","tomatos","tomatoes"],"爺爺的花園裡有很多番茄。","many 是很多，tomato 要加 es。"],
+ ["Our cat has four ___.","feet",["foot","foots","feet"],"我們的貓有四隻腳。","foot 的複數是 feet。"],
+ ["Brush your ___ every day.","teeth",["tooth","tooths","teeth"],"每天都要刷牙。","牙齒有很多顆，tooth 變成 teeth。"],
+ ["The two ___ are playing in the park.","children",["child","childs","children"],"兩個小孩在公園玩。","child 的複數是 children。"],
+ ["I like ___. They are sweet.","apples",["apple","apples","an apple"],"我喜歡蘋果，它們很甜。","後面說 They（它們），所以用 apples。"],
+ ["These ___ are red.","boxes",["box","boxs","boxes"],"這些盒子是紅色的。","these 是這些，box 要加 es。"],
+ ["This ___ is very big.","bus",["bus","buses","buss"],"這輛公車很大。","this 是這一個，不用變複數。"],
+ ["I drink some ___ every morning.","milk",["milk","milks","a milk"],"我每天早上喝一些牛奶。","milk 不能一個一個數，不加 s。"],
+ ["May I have some ___, please?","water",["water","waters","a water"],"請給我一些水好嗎？","water 不能一個一個數，不加 s。"]
 ];
 
-const CMP = [ // [句子, 答案, 選項(4), 中文, 解說]
- ["The blue fork is ___ than the yellow fork. (long)","longer",["longer","more long","longger","longest"],"藍色叉子比黃色叉子長。","一般短字直接加 er：long → longer。"],
- ["The yellow fork is ___ than the blue fork. (short)","shorter",["shorter","shortter","more short","shortest"],"黃色叉子比藍色叉子短。","short → shorter，直接加 er。"],
- ["My bag is ___ than your bag. (big)","bigger",["bigger","biger","more big","biggest"],"我的包包比你的大。","短母音＋一個子音結尾，要重複字尾再加 er：big → bigger（兩個 g）。"],
- ["Today is ___ than yesterday. (hot)","hotter",["hotter","hoter","more hot","hottest"],"今天比昨天熱。","短母音＋子音結尾，重複 t：hot → hotter。"],
- ["My cat is ___ than your dog. (thin)","thinner",["thinner","thiner","more thin","thinnest"],"我的貓比你的狗瘦。","重複字尾 n：thin → thinner。"],
- ["My dog is ___ than my cat. (fat)","fatter",["fatter","fater","more fat","fattest"],"我的狗比我的貓胖。","重複字尾 t：fat → fatter。"],
- ["The red fork is ___ than the blue knife. (dirty)","dirtier",["dirtier","dirtyer","more dirty","dirtyier"],"紅色叉子比藍色刀子髒。","子音＋y 結尾 → 去 y 加 ier：dirty → dirtier。"],
- ["Math is ___ than English for me. (easy)","easier",["easier","easyer","more easy","easiest"],"對我來說數學比英文簡單。","子音＋y → ier：easy → easier。"],
- ["An elephant is ___ than a horse. (heavy)","heavier",["heavier","heavyer","more heavy","heavyier"],"大象比馬重。","heavy → heavier（去 y 加 ier）。"],
- ["Amy is ___ than her brother this week. (busy)","busier",["busier","busyer","more busy","busiest"],"艾咪這週比她哥哥忙。","busy → busier（去 y 加 ier）。"],
- ["The pink plate is ___ than the blue plate. (new)","newer",["newer","newwer","more new","newest"],"粉紅色盤子比藍色盤子新。","w 結尾不重複：new → newer。"],
- ["The blue plate is ___ than the pink plate. (old)","older",["older","oldder","more old","oldest"],"藍色盤子比粉紅色盤子舊。","兩個子音結尾（ld）直接加 er：old → older。"],
- ["My room is ___ than my brother's room. (clean)","cleaner",["cleaner","cleanner","more clean","cleanest"],"我的房間比我哥哥的乾淨。","兩個母音（ea）＋子音，不重複字尾：clean → cleaner。"],
- ["The green pitcher is ___ than the blue pitcher. (small)","smaller",["smaller","smallier","more small","smallest"],"綠色水壺比藍色水壺小。","small → smaller，直接加 er。"],
- ["My grandma is ___ than the old man next door. (nice)","nicer",["nicer","niceer","more nice","nicest"],"我奶奶比隔壁的老先生親切。","e 結尾只加 r：nice → nicer。"],
- ["This river is ___ than that one. (wide)","wider",["wider","wideer","widder","more wide"],"這條河比那條寬。","e 結尾只加 r：wide → wider。"],
- ["This test is ___ than the last one. (difficult)","more difficult",["more difficult","difficulter","more difficulter","difficultest"],"這次考試比上次難。","三個音節以上的長字，前面加 more，不加 er。"],
- ["The red dress is ___ than the white one. (beautiful)","more beautiful",["more beautiful","beautifuler","beautifuller","more beautifuler"],"紅色洋裝比白色那件漂亮。","長字用 more：more beautiful。"],
- ["Your shoes are ___ than mine. (expensive)","more expensive",["more expensive","expensiver","more expensiver","expensivest"],"你的鞋比我的貴。","長字用 more：more expensive。"],
- ["My English is ___ than last year. (good)","better",["better","gooder","more good","best"],"我的英文比去年好。","不規則變化：good → better → best。"],
- ["The weather today is ___ than yesterday. (bad)","worse",["worse","badder","more bad","worst"],"今天天氣比昨天糟。","不規則變化：bad → worse → worst。"],
- ["The red car is ___ the blue car. (fast)","faster than",["faster than","fast than","more fast than","faster then"],"紅色車子比藍色車子快。","比較兩者要用「比較級 ＋ than」；then 是「然後」。"],
- ["Which is ___, the sun or the moon? (big)","bigger",["bigger","biggest","more big","biger"],"太陽和月亮哪一個比較大？","兩者比較用比較級；big → bigger。"],
- ["The pink spoon ___ smaller than the yellow spoon.","is",["is","are","am","be"],"粉紅色湯匙比黃色湯匙小。","比較級前面還是要有 Be 動詞；主詞 the pink spoon 單數 → is。"],
- ["These knives ___ longer than those forks.","are",["is","are","am","be"],"這些刀子比那些叉子長。","主詞 these knives 是複數 → are。"],
- ["My new shoes ___ cleaner than my old ones.","are",["is","are","am","be"],"我的新鞋比舊鞋乾淨。","shoes 複數 → are。"],
+const CMP = [ // [句子(原形), 答案, 選項, 中文, 解說]
+ ["I am ___ than my sister. (tall)","taller",["tall","taller","tallest"],"我比我妹妹高。","兩個人比一比，tall 加 er。"],
+ ["The yellow fork is ___ than the blue fork. (short)","shorter",["short","shorter","shortest"],"黃色叉子比藍色叉子短。","short 加 er。"],
+ ["The red pencil is ___ than the green pencil. (long)","longer",["long","longer","longest"],"紅色鉛筆比綠色鉛筆長。","long 加 er。"],
+ ["A mouse is ___ than a cat. (small)","smaller",["small","smaller","smallest"],"老鼠比貓小。","small 加 er。"],
+ ["A car is ___ than a bike. (fast)","faster",["fast","faster","fastest"],"汽車比腳踏車快。","fast 加 er。"],
+ ["A turtle is ___ than a rabbit. (slow)","slower",["slow","slower","slowest"],"烏龜比兔子慢。","slow 加 er。"],
+ ["My grandma is ___ than my mom. (old)","older",["old","older","oldest"],"我奶奶比我媽媽老。","old 加 er。"],
+ ["My bag is ___ than your bag. (new)","newer",["new","newer","newest"],"我的包包比你的新。","new 加 er。"],
+ ["Today is ___ than yesterday. (cold)","colder",["cold","colder","coldest"],"今天比昨天冷。","cold 加 er。"],
+ ["An elephant is ___ than a dog. (big)","bigger",["biger","bigger","biggest"],"大象比狗大。","big 要多寫一個 g，再加 er。"],
+ ["Summer is ___ than spring. (hot)","hotter",["hoter","hotter","hottest"],"夏天比春天熱。","hot 要多寫一個 t，再加 er。"],
+ ["My cat is ___ than your cat. (fat)","fatter",["fater","fatter","fattest"],"我的貓比你的貓胖。","fat 要多寫一個 t，再加 er。"],
+ ["I am ___ today than yesterday. (happy)","happier",["happyer","happier","happiest"],"我今天比昨天開心。","happy 把 y 改成 i，再加 er。"],
+ ["This box is ___ than that box. (heavy)","heavier",["heavyer","heavier","heaviest"],"這個箱子比那個箱子重。","heavy 把 y 改成 i，再加 er。"],
+ ["This cake is ___ than that cake. (good)","better",["gooder","better","best"],"這個蛋糕比那個蛋糕好。","特別的字：good 變成 better。"]
 ];
 
-const MIX = [ // [正確句, 錯誤句 x3, 解說]
- ["One of my friends is a singer.","One of my friend is a singer.","One of my friends are a singer.","One of my friend are singers.","one of ＋複數名詞（friends），動詞跟著 one 用 is。"],
- ["There is some bread on the plate.","There are some breads on the plate.","There is some breads on the plate.","There are some bread on the plate.","bread 不可數，不加 s，Be 動詞用 is。"],
- ["The police are in front of the bank.","The police is in front of the bank.","The polices are in front of the bank.","The polices is in front of the bank.","police 永遠當複數，也沒有 polices。"],
- ["Neither Amy nor her brothers are at school today.","Neither Amy nor her brothers is at school today.","Neither Amy nor her brother are at school today.","Neither Amys nor her brothers is at school today.","neither A nor B 就近原則：brothers 複數 → are；brother 單數則要用 is。"],
- ["Those policemen were very brave.","Those policemans were very brave.","Those policemen was very brave.","That policemen were very brave.","policeman → policemen；Those 配複數，過去式用 were。"],
- ["Two wolves were in the forest last night.","Two wolfs were in the forest last night.","Two wolves was in the forest last night.","Two wolves are in the forest last night.","wolf → wolves；last night 過去式，複數用 were。"],
- ["Every student in my class is busy.","Every student in my class are busy.","Every students in my class are busy.","Every students in my class is busy.","every 後面接單數名詞，動詞也用單數 is。"],
- ["How much is this pair of shoes?","How much are this pair of shoes?","How much is this pair of shoe?","How many is this pair of shoes?","this pair of shoes 看 pair → is；pair of 後面要接複數 shoes；問價錢用 How much。"],
- ["The number of tourists is growing.","The number of tourists are growing.","The number of tourist is growing.","A number of tourist is growing.","the number of ＋複數名詞，主詞是 number → is。"],
- ["Ten Japanese were on the bus.","Ten Japaneses were on the bus.","Ten Japanese was on the bus.","Ten Japaneses was on the bus.","Japanese 單複數同形；十個人是複數 → were。"],
- ["My homework is too difficult.","My homeworks are too difficult.","My homework are too difficult.","My homeworks is too difficult.","homework 不可數，不加 s，用 is。"],
- ["Were there any mice in the kitchen?","Was there any mice in the kitchen?","Were there any mouses in the kitchen?","Were there any mouse in the kitchen?","mouse → mice（複數），所以用 Were；any 後面接可數複數。"],
- ["Both of the heroes are from Taiwan.","Both of the heros are from Taiwan.","Both of the heroes is from Taiwan.","Both of the hero are from Taiwan.","hero → heroes；both 是兩者 → are。"],
- ["Tom, with his parents, is going to Japan.","Tom, with his parents, are going to Japan.","Tom, with his parent, are going to Japan.","Tom, with his parents, am going to Japan.","with his parents 只是補充，主詞是 Tom → is。"],
- ["Some of the money is mine.","Some of the money are mine.","Some of the moneys are mine.","Some of the moneys is mine.","money 不可數，some of the money → is。"],
- ["The children's toys are all over the floor.","The childrens' toys are all over the floor.","The children's toys is all over the floor.","The children's toies are all over the floor.","children 所有格是 children's；toy → toys；複數用 are。"],
- ["Is there a knife and two forks on the table?","Are there a knife and two forks on the table?","Is there a knives and two forks on the table?","Is there a knife and two fork on the table?","There be 就近原則：a knife 單數 → Is。"],
- ["The rich are not always happy.","The rich is not always happy.","The riches are not always happy.","The richs are not always happy.","the rich = rich people（一群人），複數用 are。"],
+const MIX = [ // [正確句, 錯誤句 x2, 解說]
+ ["I am a student.","I is a student.","I are a student.","I 用 am。"],
+ ["She is my teacher.","She are my teacher.","She am my teacher.","she 是一個人，用 is。"],
+ ["They are my friends.","They is my friends.","They are my friend.","they 用 are，friends 也要加 s。"],
+ ["I have two cats.","I have two cat.","I have a cats.","two 是兩個，cat 要加 s。"],
+ ["This is a book.","This is a books.","This are a book.","this 用 is，a 後面不加 s。"],
+ ["These are apples.","These is apples.","These are apple.","these 用 are，apple 要加 s。"],
+ ["There is a dog in the park.","There are a dog in the park.","There is a dogs in the park.","a dog 是一隻，用 There is。"],
+ ["There are three birds.","There is three birds.","There are three bird.","three 是三隻，用 There are，bird 加 s。"],
+ ["We were at home yesterday.","We are at home yesterday.","We was at home yesterday.","yesterday 是過去，we 用 were。"],
+ ["He was sick last night.","He is sick last night.","He were sick last night.","last night 是過去，he 用 was。"],
+ ["Are you happy?","Is you happy?","Am you happy?","you 用 are，問問題時放前面。"],
+ ["The children are happy.","The childs are happy.","The children is happy.","children 是很多小孩，用 are。"],
+ ["I am taller than you.","I am tall than you.","I taller than you.","比一比要用 taller，前面也要有 am。"],
+ ["A bus is bigger than a car.","A bus is big than a car.","A bus bigger than a car.","比一比要用 bigger，前面也要有 is。"],
+ ["My feet are big.","My foots are big.","My feet is big.","feet 是兩隻腳，用 are。"]
 ];
 
 /* ---------- 題庫整理：全部統一成 {s 句子, a 答案, o 選項, zh 中文, ex 解說, k 題型} ---------- */
@@ -393,10 +353,10 @@ const BANKS={
  pl:PL.map(([w,a,o,ex])=>({k:"pl",w,s:w+" → ___",a,o,ex,mix:1})),
  noun:NOUN.map(([s,a,o,zh,ex])=>({k:"noun",s,a,o,zh,ex,mix:1})),
  cmp:CMP.map(([s,a,o,zh,ex])=>({k:"cmp",s,a,o,zh,ex,mix:1})),
- mix:MIX.map(([a,b,c,d,ex])=>({k:"mix",s:"",a,o:[a,b,c,d],ex,mix:1}))
+ mix:MIX.map(([a,b,c,ex])=>({k:"mix",s:"",a,o:[a,b,c],ex,mix:1}))
 };
-const NAMES={base:"基礎 Be 動詞",be:"Be 動詞大考驗",there:"There is / There are",pl:"複數陷阱題",noun:"句中單複數",cmp:"比較級大對決",mix:"找出正確句子"};
-const ASK={be:"選出正確的 be 動詞。句子和中文都沒有過去的意思，就用現在式。",pl:"這個名詞的複數是什麼？小心例外和不可數名詞！",noun:"看句意，選出正確的名詞形式。",cmp:"選出正確的答案，括號裡是原本的形容詞。",mix:"哪一句的文法完全正確？"};
+const NAMES={base:"Be 動詞熱身",be:"Be 動詞大考驗",there:"There is / There are",pl:"一個變很多個",noun:"要不要加 s？",cmp:"誰比較大？",mix:"找出正確句子"};
+const ASK={be:"選出正確的 be 動詞。沒有說「昨天」這類過去的時間，就用 am / is / are。",pl:"很多個的時候，這個字要怎麼寫？",noun:"看句子，選出正確的字。",cmp:"兩個比一比，選出正確的字。",mix:"哪一句是對的？"};
 
 const $=i=>document.getElementById(i);
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -416,8 +376,8 @@ const optsHTML=q=>{
  return `<div class="opts ${q.k==="mix"?"sent":long?"long":""}">${(q.mix?shuf(q.o):q.o).map(o=>`<button class="en" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`};
 
 /* 最佳紀錄（存在這台裝置） */
-let best={};try{best=JSON.parse(localStorage.getItem("beYardBest")||"{}")||{}}catch(e){}
-const saveBest=(id,v)=>{if(!(v>(best[id]||0)))return false;best[id]=v;try{localStorage.setItem("beYardBest",JSON.stringify(best))}catch(e){}return true};
+let best={};try{best=JSON.parse(localStorage.getItem("beYardBest2")||"{}")||{}}catch(e){}
+const saveBest=(id,v)=>{if(!(v>(best[id]||0)))return false;best[id]=v;try{localStorage.setItem("beYardBest2",JSON.stringify(best))}catch(e){}return true};
 
 /* ---------- 分頁 ---------- */
 const tabs=[...document.querySelectorAll("#tabs button")];
@@ -427,33 +387,33 @@ tabs.forEach(b=>b.addEventListener("click",()=>show(b.dataset.t)));
 
 /* ---------- 冒險闖關 ---------- */
 const MEADOW=["草地關","#c6ec9e"],FOREST=["森林關","#9fd9b4"],BEACH=["海邊關","#a9dcef"],CASTLE=["魔王城堡","#f7b7a3"];
-const SPELL="打字題：自己拼出答案當咒語，打敗魔王！",PICK4="四選一：找出完全正確的句子，打敗魔王！";
+const SPELL="打字題：自己拼出答案當咒語，打敗魔王！",PICK4="三選一：找出正確的句子，打敗魔王！";
 const take=(id,n)=>shuf(BANKS[id]).slice(0,n);
 const canType=q=>q.k!=="mix"&&q.k!=="noun"&&q.a!==NOPL;
-/* 單一主題：15 題三關，最後一關盡量用打字題 */
-const topic=(id,type)=>()=>{let p=take(id,15);if(type){const t=p.filter(canType).slice(0,5);p=[...p.filter(q=>!t.includes(q)),...t.map(q=>({...q,type:1}))]}return p};
-const threeStages=(d,boss)=>[[...MEADOW,d],[...FOREST,"選擇題："+"森林裡的貓頭鷹出題了"],[...CASTLE,boss]];
+/* 單一主題：10 題兩關，最後一關用打字題 */
+const topic=(id,type)=>()=>{let p=take(id,10);if(type){const t=p.filter(canType).slice(0,5);p=[...p.filter(q=>!t.includes(q)),...t.map(q=>({...q,type:1}))]}return p};
+const twoStages=(d,boss)=>[[...MEADOW,d],[...CASTLE,boss]];
 const ROUTES=[
- {id:"base",lv:"基礎",name:"Tabi 基礎冒險",desc:"am / is / are / was / were",hearts:3,
+ {id:"base",lv:"熱身",name:"Tabi 熱身冒險",desc:"am / is / are / was / were",hearts:3,
   stages:[[...MEADOW,"選擇題：幫 Tabi 跳過草地上的石頭"],[...FOREST,"選擇題：森林裡的貓頭鷹出題了"],[...BEACH,"選擇題：抓到魚乾才能過海"],[...CASTLE,SPELL]],
   make:()=>take("base",20).map((q,i)=>i<15?q:{...q,type:1})},
- {id:"island",lv:"進階",name:"闖關島綜合挑戰",desc:"六種題型一次走完",hearts:5,
-  stages:[[...MEADOW,"Be 動詞和 There is / are"],[...FOREST,"名詞單複數"],[...BEACH,"比較級"],[...CASTLE,PICK4]],
+ {id:"island",lv:"闖關島",name:"闖關島綜合挑戰",desc:"六種題型一次走完",hearts:5,
+  stages:[[...MEADOW,"Be 動詞和 There is / are"],[...FOREST,"一個還是很多個？"],[...BEACH,"兩個比一比"],[...CASTLE,PICK4]],
   make:()=>[...shuf([...take("be",3),...take("there",2)]),...shuf([...take("pl",2),...take("noun",3)]),...take("cmp",5),...take("mix",5)]},
- {id:"be",lv:"進階",name:NAMES.be,desc:"就近原則、不可數、集合名詞",hearts:5,stages:threeStages("選擇題：先找出真正的主詞",SPELL),make:topic("be",1)},
- {id:"there",lv:"進階",name:NAMES.there,desc:"有、沒有、疑問句",hearts:5,stages:threeStages("選擇題：看 be 動詞後面最近的名詞",SPELL),make:topic("there",1)},
- {id:"pl",lv:"進階",name:NAMES.pl,desc:"例外字、不規則、不可數",hearts:5,stages:threeStages("選擇題：字尾要怎麼變？",SPELL),make:topic("pl",1)},
- {id:"noun",lv:"進階",name:NAMES.noun,desc:"many、much、each、a dozen",hearts:5,stages:threeStages("選擇題：看數量詞決定單複數","選擇題：最後五題，打敗魔王！"),make:topic("noun",0)},
- {id:"cmp",lv:"進階",name:NAMES.cmp,desc:"-er、more、不規則 ＋ than",hearts:5,stages:threeStages("選擇題：形容詞變身比較級",SPELL),make:topic("cmp",1)},
- {id:"mix",lv:"進階",name:NAMES.mix,desc:"四選一，抓出文法錯誤",hearts:5,stages:threeStages("四選一：找出完全正確的句子",PICK4),make:topic("mix",0)}
+ {id:"be",lv:"闖關島",name:NAMES.be,desc:"this、these、問句和過去式",hearts:3,stages:twoStages("選擇題：先看是誰、有幾個",SPELL),make:topic("be",1)},
+ {id:"there",lv:"闖關島",name:NAMES.there,desc:"有、沒有、疑問句",hearts:3,stages:twoStages("選擇題：看後面的東西有幾個",SPELL),make:topic("there",1)},
+ {id:"pl",lv:"闖關島",name:NAMES.pl,desc:"cat → cats，child → children",hearts:3,stages:twoStages("選擇題：字尾要怎麼變？",SPELL),make:topic("pl",1)},
+ {id:"noun",lv:"闖關島",name:NAMES.noun,desc:"a、two、many 後面怎麼寫",hearts:3,stages:twoStages("選擇題：一個還是很多個？","選擇題：最後五題，打敗魔王！"),make:topic("noun",0)},
+ {id:"cmp",lv:"闖關島",name:NAMES.cmp,desc:"big → bigger，比一比",hearts:3,stages:twoStages("選擇題：兩個比一比",SPELL),make:topic("cmp",1)},
+ {id:"mix",lv:"闖關島",name:NAMES.mix,desc:"三句裡面只有一句是對的",hearts:3,stages:twoStages("三選一：找出正確的句子",PICK4),make:topic("mix",0)}
 ];
 const MINI='<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M6 14 L8 2 L16 9Z M24 9 L32 2 L34 14Z" fill="#f7a440" stroke="#2a1d12" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="20" r="13" fill="#f7a440" stroke="#2a1d12" stroke-width="2.5"/><circle cx="15" cy="19" r="2.2" fill="#2a1d12"/><circle cx="25" cy="19" r="2.2" fill="#2a1d12"/><path d="M18 24 q2 2 4 0" stroke="#2a1d12" stroke-width="2" fill="none"/></svg>';
 let R=null,Q=[],qi,qs,wrongs,answered,hearts,marks;
 const routeTotal=r=>r.stages.length*5;
 const menu=()=>{R=null;
  const btn=r=>`<button class="route" data-r="${r.id}"><b>${r.name}</b><span>${r.desc}</span><em>${routeTotal(r)} 題・${r.hearts} 顆愛心${best[r.id]?`・最佳 ${best[r.id]} 條魚乾`:""}</em></button>`;
- $("qCard").innerHTML=`<h3 class="lv">基礎路線（國小）</h3><div class="routes">${ROUTES.filter(r=>r.lv==="基礎").map(btn).join("")}</div>
- <h3 class="lv">進階路線：闖關島（國中）</h3><div class="routes">${ROUTES.filter(r=>r.lv==="進階").map(btn).join("")}</div>`;
+ $("qCard").innerHTML=`<h3 class="lv">熱身路線</h3><div class="routes">${ROUTES.filter(r=>r.lv==="熱身").map(btn).join("")}</div>
+ <h3 class="lv">闖關島路線</h3><div class="routes">${ROUTES.filter(r=>r.lv==="闖關島").map(btn).join("")}</div>`;
  $("qCard").querySelectorAll(".route").forEach(b=>b.onclick=()=>startRoute(b.dataset.r))};
 const startRoute=id=>{R=ROUTES.find(r=>r.id===id);Q=R.make();qi=0;qs=0;wrongs=[];hearts=R.hearts;marks=[];drawQ();$("quiz").scrollIntoView({block:"start"})};
 const isBoss=i=>i>=Q.length-5;
@@ -504,12 +464,12 @@ $("copyBank").onclick=async()=>{const id=$("bankSel").value,P=paper(id);
  try{await navigator.clipboard.writeText(t);$("copyMsg").textContent="已複製，可以貼到 Word 或 Google 文件。"}catch(e){$("copyMsg").textContent="這個瀏覽器不能自動複製，請直接選取下面的題目。"}};
 
 /* ---------- 時光機搶答 ---------- */
-const RACE={base:["基礎",()=>BANKS.base],adv:["進階",()=>[...BANKS.be,...BANKS.there,...BANKS.pl,...BANKS.noun,...BANKS.cmp]]};
+const RACE={base:["熱身",()=>BANKS.base],adv:["闖關島",()=>[...BANKS.be,...BANKS.there,...BANKS.pl,...BANKS.noun,...BANKS.cmp]]};
 let rT=null,rLv="base",rLeft=60,rScore=0,rStreak=0,rQ=null,rPool=[];
 const stopRace=()=>{if(rT){clearInterval(rT);rT=null}};
 const lvBtns=()=>`<div class="row" style="margin-bottom:14px">${Object.entries(RACE).map(([k,v])=>`<button data-lv="${k}" class="${k===rLv?"on":""}" aria-pressed="${k===rLv}">${v[0]}題庫${best["race_"+k]?`・最佳 ${best["race_"+k]} 分`:""}</button>`).join("")}</div>`;
 const bindLv=()=>{$("rBody").querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{rLv=b.dataset.lv;raceIntro()});$("rGo").onclick=startRace};
-const raceIntro=()=>{$("rBody").innerHTML=`${lvBtns()}<p class="q" style="font-size:22px">${rLv==="base"?'準備好了嗎？看句子裡的<span class="clue">時間提示</span>，選對 be 動詞！':"準備好了嗎？Be 動詞、單複數和比較級會混在一起出現！"}</p><button class="go" id="rGo">開始 60 秒挑戰</button>`;bindLv()};
+const raceIntro=()=>{$("rBody").innerHTML=`${lvBtns()}<p class="q" style="font-size:22px">${rLv==="base"?'準備好了嗎？看句子裡的<span class="clue">時間提示</span>，選對 be 動詞！':"準備好了嗎？各種題目會混在一起出現！"}</p><button class="go" id="rGo">開始 60 秒挑戰</button>`;bindLv()};
 const startRace=()=>{stopRace();rLeft=60;rScore=0;rStreak=0;rPool=[];upd();rT=setInterval(()=>{rLeft--;upd();if(rLeft<=0)endRace()},1000);nextR()};
 const upd=()=>{$("rTime").textContent=rLeft;$("rScore").textContent=rScore;$("rStreak").textContent=rStreak;const tr=$("rCat").parentElement.clientWidth-150;$("rCat").style.left=Math.min(1,rScore/200)*Math.max(0,tr)+"px"};
 const nextR=()=>{if(!rPool.length)rPool=shuf(RACE[rLv][1]());rQ=rPool.pop();$("rBody").innerHTML=`<div class="q en">${fmt(rQ)}</div>${rQ.zh?`<div class="zh">${esc(rQ.zh)}</div>`:""}${optsHTML(rQ)}<p class="fb" id="rFb" aria-live="polite"></p>`;$("rBody").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>pickR(b))};
@@ -526,9 +486,9 @@ const uniq=a=>[...new Map(a.map(x=>[x.a,x])).values()];
 const DECKS={
  be:{name:"現在 ↔ 過去",tags:["現在","過去"],hint:'把「現在」和「過去」配成一對，例如 <b class="en">I am</b> ↔ <b class="en">I was</b>。主詞一樣就配對成功！',
   pairs:SUBJ.map(x=>({a:x[0]+" "+x[1],b:x[0]+" "+x[2]}))},
- pl:{name:"單數 ↔ 複數",tags:["單數","複數"],hint:'把單數和複數配成一對，例如 <b class="en">wolf</b> ↔ <b class="en">wolves</b>。',
+ pl:{name:"一個 ↔ 很多個",tags:["一個","很多個"],hint:'把「一個」和「很多個」配成一對，例如 <b class="en">cat</b> ↔ <b class="en">cats</b>。',
   pairs:uniq(BANKS.pl.filter(q=>q.a!==NOPL&&q.a!==q.w).map(q=>({a:q.w,b:q.a})))},
- cmp:{name:"原級 ↔ 比較級",tags:["原級","比較級"],hint:'把形容詞和它的比較級配成一對，例如 <b class="en">big</b> ↔ <b class="en">bigger</b>。',
+ cmp:{name:"大 ↔ 比較大",tags:["原本","比較"],hint:'把原本的字和「比較…」的字配成一對，例如 <b class="en">big</b> ↔ <b class="en">bigger</b>。',
   pairs:uniq(BANKS.cmp.flatMap(q=>{const m=q.s.match(/\(([a-z]+)\)/);return m?[{a:m[1],b:q.a.replace(/ than$/,"")}]:[]}))}
 };
 let mId="be",mCards,mOpen,mMoves,mDone,mLock,mT;
