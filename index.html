@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Be 動詞練習場</title>
-<meta name="claude:search" content="A practice page for English be verbs (am, is, are, was, were) for young learners around third grade. Kids read a short rule card, play a 20-question adventure quiz where a cat hops across four stages (meadow, forest, beach, boss castle) with three hearts and fish to collect, play a 60-second time-machine race choosing the right be verb, and play a card-matching memory game pairing present and past forms. Bright orange cat-themed design with Chinese instructions and English sentences.">
+<meta name="description" content="Be 動詞練習場：am / is / are / was / were、There be、名詞單複數與比較級的闖關遊戲，國小基礎到國中進階。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -25,7 +25,7 @@ h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 12px;font-weight:9
 header p{margin:0;font-size:18px;font-weight:500;max-width:34em}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
 .rule{background:#fff7ea;border:3px solid #2a1d12;border-radius:16px;padding:10px 14px;color:#2a1d12}
-.rule b{font-family:'Baloo 2';font-size:24px;line-height:1.1;display:block}
+.rule b{font-family:'Baloo 2',sans-serif;font-size:24px;line-height:1.1;display:block}
 .rule span{font-size:15px}
 .clues{margin-top:12px;font-size:15px;font-weight:700}
 .clues mark{background:#fff7ea;border-radius:8px;padding:2px 8px;margin:2px;display:inline-block;color:#2a1d12}
@@ -45,7 +45,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 6px}
 .q .blank{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--or);text-align:center;color:var(--orD)}
 .q .clue{background:var(--yel);color:#2a1d12;border-radius:8px;padding:0 6px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
-.opts button{font-family:'Baloo 2';font-size:26px;min-height:64px}
+.opts button{font-family:'Baloo 2',sans-serif;font-size:26px;min-height:64px}
 .opts button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
 .opts button.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -60,15 +60,36 @@ input[type=text]{font:700 24px 'Baloo 2',sans-serif;padding:8px 14px;border:3px 
 .review{text-align:left;margin-top:18px}
 .review li{margin:6px 0}
 .say{border-width:2px;min-height:44px;padding:4px 12px;font-size:15px}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.lv{margin:0 0 10px;font-size:20px}.routes+.lv{margin-top:24px}
+.route{text-align:left;padding:14px 16px;border-radius:18px;display:grid;gap:2px}
+.route b{font-size:20px;line-height:1.25}.route span{font-weight:500}.route em{font-style:normal;font-size:14px;color:var(--soft)}
+.route:hover{background:var(--tealBg)}
+.ask{font-weight:700;color:var(--soft);font-size:16px}
+.zh{margin:0 0 16px;color:var(--soft);font-weight:500}
+.opts.long{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.opts.long button{font-size:21px;min-height:58px}
+.opts.sent{grid-template-columns:minmax(0,1fr)}
+.opts.sent button{font-size:20px;line-height:1.3;text-align:left;min-height:56px;padding:10px 16px}
+.q:empty{display:none}
+.ask+.row{margin-bottom:10px}.ask+.row .q{margin:6px 0}
+summary::before{content:'▸';margin-right:8px;color:inherit}details[open]>summary::before{content:'▾'}
+section{scroll-margin-top:80px}
+.quiet{border-color:transparent;background:none;color:var(--soft);text-decoration:underline}
+.review small{display:block;color:var(--soft);font-size:15px}
+.more{margin-top:12px}.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+select{font:inherit;font-weight:700;min-height:44px;max-width:100%;border:3px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:6px 10px}
+.mem button.sm{font-size:clamp(14px,2.6vw,21px);overflow-wrap:anywhere;padding:6px}
+[hidden]{display:none!important}
 .race{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px}
 .stat{display:grid;gap:10px;align-content:start}
 .stat div{background:var(--tealBg);border-radius:16px;padding:10px 14px;font-weight:700}
-.stat b{display:block;font:800 36px/1 'Baloo 2';color:var(--teal)}
+.stat b{display:block;font:800 36px/1 'Baloo 2',sans-serif;color:var(--teal)}
 .track{position:relative;height:90px;background:var(--tealBg);border-radius:18px;margin-bottom:16px;overflow:hidden}
 .track .cat{position:absolute;bottom:6px;left:0;width:84px;transition:left .4s}
 .track .fish{position:absolute;right:10px;bottom:22px;width:60px}
 .mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.mem button{min-height:92px;font:800 clamp(18px,3.4vw,26px)/1.1 'Baloo 2';border-radius:18px;background:var(--or);color:#2a1d12}
+.mem button{min-height:92px;font:800 clamp(18px,3.4vw,26px)/1.1 'Baloo 2',sans-serif;border-radius:18px;background:var(--or);color:#2a1d12}
 .mem button.open{background:var(--panel);color:var(--ink)}
 .mem button.done{background:var(--ok);color:#fff;border-color:var(--ok)}
 .mem button .tag{display:block;font:700 13px 'Noto Sans TC';margin-top:4px}
@@ -76,7 +97,7 @@ input[type=text]{font:700 24px 'Baloo 2',sans-serif;padding:8px 14px;border:3px 
 .stage h3{margin:0;font-size:22px}
 .hud{display:flex;gap:14px;font-weight:800;font-size:18px}
 .path{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-bottom:18px}
-.stone{aspect-ratio:1;border-radius:50%;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font:800 14px 'Baloo 2';background:var(--panel);position:relative}
+.stone{aspect-ratio:1;border-radius:50%;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font:800 14px 'Baloo 2',sans-serif;background:var(--panel);position:relative}
 .stone.ok{background:var(--ok);border-color:var(--ok);color:#fff}
 .stone.no{background:var(--bad);border-color:var(--bad);color:#fff}
 .stone.here{background:var(--yel);color:#2a1d12;transform:scale(1.15)}
@@ -99,7 +120,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px
  <div class="wrap">
   <div>
    <h1>Be 動詞練習場</h1>
-   <p>跟著 Tabi 練習 <b class="en">am / is / are</b>（現在）和 <b class="en">was / were</b>（過去）。先看小卡，再挑戰測驗和遊戲！</p>
+   <p>跟著 Tabi 練習 <b class="en">am / is / are</b>（現在）和 <b class="en">was / were</b>（過去）。國小從基礎路線開始，國中挑戰「闖關島」進階路線：There be、單複數、比較級都在裡面！</p>
    <div class="rules">
     <div class="rule"><b class="en">I → am / was</b><span>我</span></div>
     <div class="rule"><b class="en">he, she, it → is / was</b><span>他、她、它、一個人或一樣東西</span></div>
@@ -107,6 +128,13 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px
     <div class="rule"><b class="en">現在 → am/is/are<br>過去 → was/were</b><span>看時間提示決定</span></div>
    </div>
    <div class="clues">現在：<mark class="en">now</mark><mark class="en">today</mark> 過去：<mark class="en">yesterday</mark><mark class="en">last night</mark><mark class="en">last week</mark><mark class="en">... ago</mark></div>
+   <details class="more"><summary>進階規則小卡（國中）</summary>
+   <div class="rules" style="margin-top:4px">
+    <div class="rule"><b>就近原則</b><span>There be、either…or、neither…nor 看最近的名詞</span></div>
+    <div class="rule"><b>不可數名詞</b><span>news、bread、homework、money 都當單數</span></div>
+    <div class="rule"><b class="en">There is / are</b><span>There is a ＋單數；There are some ＋複數；否定用 isn't a、aren't any</span></div>
+    <div class="rule"><b>比較級 ＋ than</b><span>long → longer；big → bigger；easy → easier；nice → nicer；長字用 more；good → better</span></div>
+   </div></details>
   </div>
   <div class="hero" aria-hidden="true">
    <svg viewBox="0 0 320 300">
@@ -146,11 +174,11 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px
 
 <section id="quiz">
  <h2>Tabi 冒險闖關</h2>
- <p class="sub">20 題、4 個關卡：草地、森林、海邊，最後到魔王城堡打字唸咒語！你有 3 顆愛心，答對收集魚乾，答錯扣一顆愛心。</p>
+ <p class="sub">選一條路線出發，每 5 題過一關，最後到魔王城堡！答對收集魚乾，答錯扣一顆愛心。電腦可以按數字鍵 1～5 作答。</p>
  <div class="card" id="qCard"></div>
  <details class="teacher">
   <summary>教師專區：題庫與答案（可複製成紙本考卷）</summary>
-  <div class="row" style="margin:8px 0"><button id="copyBank">複製題庫與答案</button><span id="copyMsg" class="sub" style="margin:0"></span></div>
+  <div class="row" style="margin:8px 0"><label for="bankSel">題庫：</label><select id="bankSel"></select><button id="copyBank">複製題庫與答案</button><span id="copyMsg" class="sub" style="margin:0"></span></div>
   <ol id="bankList" class="en"></ol>
  </details>
 </section>
@@ -174,17 +202,19 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px
 
 <section id="mem" hidden>
  <h2>翻牌配對</h2>
- <p class="sub">把「現在」和「過去」配成一對，例如 <b class="en">I am</b> ↔ <b class="en">I was</b>。翻開兩張，一樣的主詞就配對成功！</p>
+ <div class="row" id="mDecks" style="margin:10px 0"></div>
+ <p class="sub" id="mHint"></p>
  <div class="meta"><span id="mMoves">翻牌次數：0</span><span id="mLeft">剩下 6 對</span><button id="mNew" class="go">重新洗牌</button></div>
  <div class="mem" id="mGrid"></div>
  <p class="fb" id="mFb"></p>
 </section>
 
 </div></main>
-<footer>題目為自編練習句，適合國小三年級程度。按 <span class="en">🔊</span> 可以聽英文發音（視裝置而定）。</footer>
+<footer>題目為自編練習句。基礎路線適合國小三年級，進階路線適合國中。按 <span class="en">🔊</span> 可以聽英文發音（視裝置而定）。</footer>
 
 <script>
 {
+/* ========== 題庫：基礎（原「Be 動詞練習場」） [句子, 答案] ========== */
 const BANK=[
 ["I ___ a student.","am"],["She ___ my teacher.","is"],["They ___ in the classroom now.","are"],["The cat ___ on the bed now.","is"],
 ["We ___ hungry now.","are"],["You ___ my best friend.","are"],["It ___ sunny today.","is"],["My dad ___ at work now.","is"],
@@ -195,87 +225,331 @@ const BANK=[
 ["He ___ in the library an hour ago.","was"],["I ___ six years old three years ago.","was"],["The birds ___ in the tree yesterday.","were"],
 ["Tabi ___ on the sofa last night.","was"],["Ben and I ___ classmates last year.","were"],["The weather ___ cold last week.","was"],["You ___ so funny yesterday!","were"]
 ];
-const WHY={am:"主詞是 I，現在用 am",is:"一個人或一樣東西，現在用 is",are:"you 或兩個以上，現在用 are",was:"I 或單數，過去用 was",were:"you 或兩個以上，過去用 were"};
+
+/* ========== 題庫：進階（原「Be動詞闖關島」） ========== */
+const BE = [ // [句子(___為空格), 答案, 中文, 解說]  選項固定為 am/is/are/was/were
+ ["One of my classmates ___ from Canada.","is","我的一位同學來自加拿大。","one of ＋複數名詞：真正的主詞是 one（一個），用 is。"],
+ ["The number of students in our class ___ thirty.","is","我們班的學生人數是三十人。","the number of（…的數目）主詞是 number，單數用 is。"],
+ ["A number of students ___ absent yesterday.","were","昨天有許多學生缺席。","a number of = many（許多），複數；yesterday 是過去式 → were。"],
+ ["Either you or Tom ___ going to clean the classroom.","is","你或湯姆要打掃教室。","either A or B 用「就近原則」，看最靠近的 Tom（單數）→ is。"],
+ ["Neither Tom nor his parents ___ at home now.","are","湯姆和他父母現在都不在家。","neither A nor B 就近原則，看 parents（複數）→ are。"],
+ ["Not only the students but also the teacher ___ excited.","is","不只學生，連老師也很興奮。","not only A but also B 就近原則，看 the teacher → is。"],
+ ["There ___ a pen and two notebooks in my bag.","is","我的包包裡有一支筆和兩本筆記本。","There be 就近原則：最靠近的是 a pen（單數）→ is。"],
+ ["There ___ two notebooks and a pen in my bag.","are","我的包包裡有兩本筆記本和一支筆。","There be 就近原則：最靠近的是 two notebooks（複數）→ are。"],
+ ["Every boy and girl in the class ___ ready.","is","班上每個男孩和女孩都準備好了。","every A and B 強調「每一個」，當單數 → is。"],
+ ["The news ___ so surprising that everyone stopped talking.","was","那則新聞令人驚訝到大家都停止說話。","news 雖然有 s，卻是不可數名詞（單數）；stopped 是過去式 → was。"],
+ ["My pants ___ too long, so I can't wear them.","are","我的褲子太長了，所以我不能穿。","pants、jeans、glasses、scissors 永遠是複數形 → are。"],
+ ["The police ___ looking for the thief.","are","警方正在尋找小偷。","police 是集合名詞，永遠當複數 → are。"],
+ ["Ten dollars ___ not enough for the movie ticket.","is","十塊錢不夠買電影票。","金額、時間、距離當作「一個整體」，用單數 → is。"],
+ ["Some of the water in the bottle ___ gone.","is","瓶子裡的水有一些不見了。","some of 看後面的名詞：water 不可數 → is。"],
+ ["Some of the books on the shelf ___ mine.","are","書架上有些書是我的。","some of 看後面的名詞：books 複數 → are。"],
+ ["Each of the students ___ given a gift last Friday.","was","上週五每位學生都拿到一份禮物。","each of ＋複數名詞，主詞是 each（單數）；last Friday 過去 → was。"],
+ ["Jenny, together with her friends, ___ at the zoo last weekend.","was","上週末珍妮和她的朋友在動物園。","together with / with / as well as 不影響主詞，主詞是 Jenny；過去 → was。"],
+ ["Where ___ you and your brother when the typhoon came?","were","颱風來時你和你弟弟在哪裡？","you and your brother 是複數；came 是過去 → were。"],
+ ["Reading comic books ___ my favorite hobby.","is","看漫畫是我最喜歡的嗜好。","動名詞（V-ing）當主詞，視為單數 → is。"],
+ ["How much ___ these socks?","are","這些襪子多少錢？","these socks 是複數 → are。"],
+ ["How much ___ this pair of socks?","is","這雙襪子多少錢？","a pair of / this pair of 看 pair（一雙）→ is。"],
+ ["The furniture in the new house ___ very expensive.","is","新房子裡的家具很貴。","furniture（家具）是不可數名詞 → is。"],
+ ["Both Amy and her sister ___ good at math.","are","艾咪和她姊姊都擅長數學。","both A and B 一定是兩者，複數 → are。"],
+ ["The rich ___ not always happy.","are","有錢人不一定快樂。","the ＋形容詞 = 一群人（the rich = rich people），複數 → are。"],
+ ["___ there any bread left in the kitchen?","Is","廚房裡還有麵包嗎？","bread 是不可數名詞，There be 疑問句用 Is。"],
+ ["___ there any eggs in the fridge?","Are","冰箱裡有蛋嗎？","eggs 是複數 → Are。"],
+ ["When I called you last night, you ___ not at home.","were","我昨晚打給你時，你不在家。","you 不論單複數都用 were（過去式）。"],
+ ["Mathematics ___ the subject I like best.","is","數學是我最喜歡的科目。","mathematics、physics 字尾有 s，但是科目名稱，當單數 → is。"],
+];
+
+const THERE = [ // [句子, 答案, 中文, 解說, 選項]
+ ["There ___ a rug on the floor.","is","地板上有一塊地毯。","a rug 是單數 → There is（縮寫 There's）。",["is","are","isn't","aren't"]],
+ ["There ___ three books on the shelf.","are","書架上有三本書。","three books 是複數 → There are。",["is","are","isn't","aren't"]],
+ ["There ___ some paintings in the living room.","are","客廳裡有一些畫。","some ＋複數名詞 paintings → There are。",["is","are","isn't","aren't"]],
+ ["There ___ some cushions on the armchair.","are","扶手椅上有一些靠墊。","cushions 是複數 → There are。",["is","are","isn't","aren't"]],
+ ["There ___ a cushion on the armchair.","isn't","扶手椅上沒有靠墊。","中文是「沒有」，a cushion 是單數 → There isn't a…。",["is","are","isn't","aren't"]],
+ ["There ___ any paintings on the wall.","aren't","牆上沒有任何畫。","any 用在否定句，paintings 是複數 → There aren't any…。",["is","are","isn't","aren't"]],
+ ["There ___ a fireplace in the room.","isn't","房間裡沒有壁爐。","「沒有」＋單數 a fireplace → There isn't a…。",["is","are","isn't","aren't"]],
+ ["There ___ any curtains in the room.","aren't","房間裡沒有任何窗簾。","curtains 複數＋any 否定 → There aren't any…。",["is","are","isn't","aren't"]],
+ ["There ___ any juice in the glass.","isn't","杯子裡沒有任何果汁。","陷阱！juice 不可數，當單數 → There isn't any juice。",["is","are","isn't","aren't"]],
+ ["There ___ some milk in the pitcher.","is","水壺裡有一些牛奶。","milk 不可數，即使有 some 也用 is。",["is","are","isn't","aren't"]],
+ ["There ___ a vase and some flowers on the coffee table.","is","茶几上有一個花瓶和一些花。","就近原則：最靠近的是 a vase（單數）→ is。",["is","are","isn't","aren't"]],
+ ["There ___ two teddy bears and a doll on the sofa.","are","沙發上有兩隻泰迪熊和一個娃娃。","就近原則：最靠近的是 two teddy bears（複數）→ are。",["is","are","isn't","aren't"]],
+ ["___ there any books on the coffee table?","Are","茶几上有書嗎？","疑問句把 Be 動詞移到句首；books 複數 → Are there any…?",["Is","Are","Isn't","Am"]],
+ ["___ there a TV in your bedroom?","Is","你的臥室裡有電視嗎？","a TV 單數 → Is there a…?",["Is","Are","Am","Do"]],
+ ["There ___ a lot of people at the party last night.","were","昨晚的派對有很多人。","people 是複數，last night 是過去 → There were。",["is","are","was","were"]],
+ ["There ___ any knives in the drawer yesterday.","weren't","昨天抽屜裡沒有任何刀子。","knife → knives 複數；yesterday 過去否定 → There weren't any…。",["isn't","aren't","wasn't","weren't"]],
+];
+
+const PL = [ // [單數, 答案, 選項(4), 規則]
+ ["wife","wives",["wifes","wives","wifs","wivies"],"字尾 fe → 改成 ves：wife → wives。"],
+ ["thief","thieves",["thiefs","thieves","thiefes","theives"],"字尾 f → 改成 ves：thief → thieves。"],
+ ["wolf","wolves",["wolfs","wolves","wolfes","wolvs"],"字尾 f → 改成 ves：wolf → wolves。"],
+ ["half","halves",["halfs","halves","halfes","halvs"],"字尾 f → 改成 ves：half → halves。"],
+ ["roof","roofs",["roofs","rooves","roofes","roovs"],"例外！roof、chief、belief 直接加 s。"],
+ ["belief","beliefs",["beliefs","believes","beliefes","beliefies"],"例外！belief → beliefs（believes 是動詞「相信」）。"],
+ ["hero","heroes",["heros","heroes","heroies","heroen"],"hero、potato、tomato 字尾 o → 加 es。"],
+ ["zoo","zoos",["zoos","zooes","zoies","zoo"],"母音＋o（zoo、radio、kangaroo）→ 直接加 s。"],
+ ["radio","radios",["radios","radioes","radies","radio"],"母音＋o → 直接加 s。"],
+ ["monkey","monkeys",["monkies","monkeys","monkeies","monkeyes"],"母音（e）＋y → 直接加 s，不改 ies！"],
+ ["dictionary","dictionaries",["dictionarys","dictionaries","dictionaryes","dictionarise"],"子音（r）＋y → 去 y 加 ies。"],
+ ["fly","flies",["flys","flies","flyes","flise"],"子音（l）＋y → 去 y 加 ies。"],
+ ["stomach","stomachs",["stomaches","stomachs","stomachies","stomach"],"陷阱！ch 唸 /k/ 時只加 s（stomach、monarch）。"],
+ ["policeman","policemen",["policemans","policemen","policesmen","policemens"],"字尾 man → men：policeman → policemen。"],
+ ["German","Germans",["Germen","Germans","Germanes","German"],"例外！German（德國人）不是 man 結尾的複合字 → Germans。"],
+ ["Japanese","Japanese",["Japaneses","Japanese","Japanesies","Japanesemen"],"Japanese、Chinese、Taiwanese 單複數同形。"],
+ ["ox","oxen",["oxes","oxen","oxs","oxi"],"不規則變化：ox → oxen（跟 child → children 同類）。"],
+ ["goose","geese",["gooses","geese","geeses","goosen"],"不規則變化：oo → ee，goose → geese。"],
+ ["mouse","mice",["mouses","mice","mices","meese"],"不規則變化：mouse → mice。"],
+ ["deer","deer",["deers","deer","deeres","dear"],"deer、sheep 單複數同形。"],
+ ["information","不可數，沒有複數",["informations","不可數，沒有複數","informationes","informaties"],"information 是不可數名詞，不能加 s；要數就說 two pieces of information。"],
+ ["furniture","不可數，沒有複數",["furnitures","不可數，沒有複數","furniturs","furnituries"],"furniture 不可數；說 a piece of furniture。"],
+ ["homework","不可數，沒有複數",["homeworks","不可數，沒有複數","homeworkes","homeworkies"],"homework 不可數，作業再多也不加 s。"],
+ ["advice","不可數，沒有複數",["advices","不可數，沒有複數","advicies","advise"],"advice（建議）不可數；advise 是動詞。"],
+];
+
+const NOUN = [ // [句子, 答案, 選項(4), 中文, 解說]
+ ["There are three ___ on the hill.","sheep",["sheep","sheeps","sheepes","a sheep"],"山丘上有三隻羊。","sheep 單複數同形，沒有 sheeps。"],
+ ["Grandpa grows many ___ in his garden.","tomatoes",["tomatoes","tomatos","tomato","tomatoies"],"爺爺在花園種了很多番茄。","many 後接複數；tomato → tomatoes（加 es）。"],
+ ["Can you give me some ___ about learning English?","advice",["advice","advices","an advice","advise"],"你可以給我一些學英文的建議嗎？","advice 不可數，不加 s 也不加 an；advise 是動詞。"],
+ ["I bought two ___ of bread this morning.","loaves",["loaves","loafs","loaf","breads"],"我今天早上買了兩條麵包。","bread 不可數，用 loaf（條）來數；loaf → loaves。"],
+ ["How many ___ are there in your family?","people",["people","peoples","person","peoplies"],"你家有幾個人？","How many 後接複數；person 的複數是 people。"],
+ ["We need five ___ of paper for the art class.","pieces",["pieces","piece","papers","peaces"],"美術課我們需要五張紙。","paper（紙）不可數，用 piece 來數；五張要用複數 pieces。"],
+ ["The dentist said two of my ___ need to be checked.","teeth",["teeth","tooths","tooth","teeths"],"牙醫說我有兩顆牙要檢查。","two of my ＋複數；tooth → teeth。"],
+ ["There isn't much ___ in the fridge.","juice",["juice","juices","a juice","juicies"],"冰箱裡沒有多少果汁。","much 後接不可數名詞，juice 不加 s。"],
+ ["There aren't many ___ in this small town.","factories",["factories","factorys","factory","factoryes"],"這個小鎮沒有很多工廠。","子音＋y → 去 y 加 ies：factory → factories。"],
+ ["One of the ___ in my class is from Japan.","girls",["girls","girl","girl's","girles"],"我班上有一個女生來自日本。","one of the 後面一定接複數名詞。"],
+ ["Each ___ in our school has a locker.","student",["student","students","student's","studentes"],"我們學校每位學生都有一個置物櫃。","each 後面直接接單數名詞。"],
+ ["Each of the ___ has a name tag.","students",["students","student","student's","studentes"],"每位學生都有一個名牌。","each of the 後面要接複數名詞，但動詞用單數 has。"],
+ ["These ___ are nurses from the city hospital.","women",["women","womans","woman","womens"],"這些女士是市立醫院的護理師。","These 後接複數；woman → women。"],
+ ["Our cat caught two ___ last night.","mice",["mice","mouses","mouse","mices"],"我們的貓昨晚抓到兩隻老鼠。","mouse → mice（不規則）。"],
+ ["Many ___ come to Taiwan on vacation every year.","Japanese",["Japanese","Japaneses","Japanese's","Japanesemen"],"每年有很多日本人來台灣度假。","Japanese（日本人）單複數同形。"],
+ ["Mom bought a dozen ___ at the market.","eggs",["eggs","egg","egges","eggs's"],"媽媽在市場買了一打蛋。","a dozen（一打＝12個）後面接複數名詞。"],
+ ["Three ___ of milk, please.","glasses",["glasses","glass","glasss","milks"],"請給我三杯牛奶。","milk 不可數，用 glass（杯）來數；glass → glasses（字尾 s 加 es）。"],
+ ["We have a lot of ___ today.","homework",["homework","homeworks","a homework","homeworkes"],"我們今天有很多作業。","homework 不可數，再多也不加 s。"],
+ ["Two ___ were hiding under the bridge.","thieves",["thieves","thiefs","thief","thiefes"],"兩個小偷躲在橋下。","thief → thieves（字尾 f 改 ves）。"],
+ ["Ten ___ were walking along the river.","geese",["geese","gooses","goose","geeses"],"十隻鵝沿著河邊走。","goose → geese（不規則）。"],
+ ["We saw five ___ in the forest.","deer",["deer","deers","deeres","dear"],"我們在森林裡看到五隻鹿。","deer 單複數同形。"],
+ ["I don't have any ___ with me right now.","money",["money","moneys","a money","monies"],"我現在身上沒帶錢。","money 不可數，any money 不加 s。"],
+ ["Look at these ___. They are from our trip to Japan.","photos",["photos","photoes","photo","photies"],"看這些照片，是我們去日本旅行拍的。","photo 是例外，直接加 s。"],
+ ["The new house has many ___ of furniture.","pieces",["pieces","piece","furnitures","peaces"],"新房子有很多件家具。","furniture 不可數，用 pieces of furniture 來數。"],
+];
+
+const CMP = [ // [句子, 答案, 選項(4), 中文, 解說]
+ ["The blue fork is ___ than the yellow fork. (long)","longer",["longer","more long","longger","longest"],"藍色叉子比黃色叉子長。","一般短字直接加 er：long → longer。"],
+ ["The yellow fork is ___ than the blue fork. (short)","shorter",["shorter","shortter","more short","shortest"],"黃色叉子比藍色叉子短。","short → shorter，直接加 er。"],
+ ["My bag is ___ than your bag. (big)","bigger",["bigger","biger","more big","biggest"],"我的包包比你的大。","短母音＋一個子音結尾，要重複字尾再加 er：big → bigger（兩個 g）。"],
+ ["Today is ___ than yesterday. (hot)","hotter",["hotter","hoter","more hot","hottest"],"今天比昨天熱。","短母音＋子音結尾，重複 t：hot → hotter。"],
+ ["My cat is ___ than your dog. (thin)","thinner",["thinner","thiner","more thin","thinnest"],"我的貓比你的狗瘦。","重複字尾 n：thin → thinner。"],
+ ["My dog is ___ than my cat. (fat)","fatter",["fatter","fater","more fat","fattest"],"我的狗比我的貓胖。","重複字尾 t：fat → fatter。"],
+ ["The red fork is ___ than the blue knife. (dirty)","dirtier",["dirtier","dirtyer","more dirty","dirtyier"],"紅色叉子比藍色刀子髒。","子音＋y 結尾 → 去 y 加 ier：dirty → dirtier。"],
+ ["Math is ___ than English for me. (easy)","easier",["easier","easyer","more easy","easiest"],"對我來說數學比英文簡單。","子音＋y → ier：easy → easier。"],
+ ["An elephant is ___ than a horse. (heavy)","heavier",["heavier","heavyer","more heavy","heavyier"],"大象比馬重。","heavy → heavier（去 y 加 ier）。"],
+ ["Amy is ___ than her brother this week. (busy)","busier",["busier","busyer","more busy","busiest"],"艾咪這週比她哥哥忙。","busy → busier（去 y 加 ier）。"],
+ ["The pink plate is ___ than the blue plate. (new)","newer",["newer","newwer","more new","newest"],"粉紅色盤子比藍色盤子新。","w 結尾不重複：new → newer。"],
+ ["The blue plate is ___ than the pink plate. (old)","older",["older","oldder","more old","oldest"],"藍色盤子比粉紅色盤子舊。","兩個子音結尾（ld）直接加 er：old → older。"],
+ ["My room is ___ than my brother's room. (clean)","cleaner",["cleaner","cleanner","more clean","cleanest"],"我的房間比我哥哥的乾淨。","兩個母音（ea）＋子音，不重複字尾：clean → cleaner。"],
+ ["The green pitcher is ___ than the blue pitcher. (small)","smaller",["smaller","smallier","more small","smallest"],"綠色水壺比藍色水壺小。","small → smaller，直接加 er。"],
+ ["My grandma is ___ than the old man next door. (nice)","nicer",["nicer","niceer","more nice","nicest"],"我奶奶比隔壁的老先生親切。","e 結尾只加 r：nice → nicer。"],
+ ["This river is ___ than that one. (wide)","wider",["wider","wideer","widder","more wide"],"這條河比那條寬。","e 結尾只加 r：wide → wider。"],
+ ["This test is ___ than the last one. (difficult)","more difficult",["more difficult","difficulter","more difficulter","difficultest"],"這次考試比上次難。","三個音節以上的長字，前面加 more，不加 er。"],
+ ["The red dress is ___ than the white one. (beautiful)","more beautiful",["more beautiful","beautifuler","beautifuller","more beautifuler"],"紅色洋裝比白色那件漂亮。","長字用 more：more beautiful。"],
+ ["Your shoes are ___ than mine. (expensive)","more expensive",["more expensive","expensiver","more expensiver","expensivest"],"你的鞋比我的貴。","長字用 more：more expensive。"],
+ ["My English is ___ than last year. (good)","better",["better","gooder","more good","best"],"我的英文比去年好。","不規則變化：good → better → best。"],
+ ["The weather today is ___ than yesterday. (bad)","worse",["worse","badder","more bad","worst"],"今天天氣比昨天糟。","不規則變化：bad → worse → worst。"],
+ ["The red car is ___ the blue car. (fast)","faster than",["faster than","fast than","more fast than","faster then"],"紅色車子比藍色車子快。","比較兩者要用「比較級 ＋ than」；then 是「然後」。"],
+ ["Which is ___, the sun or the moon? (big)","bigger",["bigger","biggest","more big","biger"],"太陽和月亮哪一個比較大？","兩者比較用比較級；big → bigger。"],
+ ["The pink spoon ___ smaller than the yellow spoon.","is",["is","are","am","be"],"粉紅色湯匙比黃色湯匙小。","比較級前面還是要有 Be 動詞；主詞 the pink spoon 單數 → is。"],
+ ["These knives ___ longer than those forks.","are",["is","are","am","be"],"這些刀子比那些叉子長。","主詞 these knives 是複數 → are。"],
+ ["My new shoes ___ cleaner than my old ones.","are",["is","are","am","be"],"我的新鞋比舊鞋乾淨。","shoes 複數 → are。"],
+];
+
+const MIX = [ // [正確句, 錯誤句 x3, 解說]
+ ["One of my friends is a singer.","One of my friend is a singer.","One of my friends are a singer.","One of my friend are singers.","one of ＋複數名詞（friends），動詞跟著 one 用 is。"],
+ ["There is some bread on the plate.","There are some breads on the plate.","There is some breads on the plate.","There are some bread on the plate.","bread 不可數，不加 s，Be 動詞用 is。"],
+ ["The police are in front of the bank.","The police is in front of the bank.","The polices are in front of the bank.","The polices is in front of the bank.","police 永遠當複數，也沒有 polices。"],
+ ["Neither Amy nor her brothers are at school today.","Neither Amy nor her brothers is at school today.","Neither Amy nor her brother are at school today.","Neither Amys nor her brothers is at school today.","neither A nor B 就近原則：brothers 複數 → are；brother 單數則要用 is。"],
+ ["Those policemen were very brave.","Those policemans were very brave.","Those policemen was very brave.","That policemen were very brave.","policeman → policemen；Those 配複數，過去式用 were。"],
+ ["Two wolves were in the forest last night.","Two wolfs were in the forest last night.","Two wolves was in the forest last night.","Two wolves are in the forest last night.","wolf → wolves；last night 過去式，複數用 were。"],
+ ["Every student in my class is busy.","Every student in my class are busy.","Every students in my class are busy.","Every students in my class is busy.","every 後面接單數名詞，動詞也用單數 is。"],
+ ["How much is this pair of shoes?","How much are this pair of shoes?","How much is this pair of shoe?","How many is this pair of shoes?","this pair of shoes 看 pair → is；pair of 後面要接複數 shoes；問價錢用 How much。"],
+ ["The number of tourists is growing.","The number of tourists are growing.","The number of tourist is growing.","A number of tourist is growing.","the number of ＋複數名詞，主詞是 number → is。"],
+ ["Ten Japanese were on the bus.","Ten Japaneses were on the bus.","Ten Japanese was on the bus.","Ten Japaneses was on the bus.","Japanese 單複數同形；十個人是複數 → were。"],
+ ["My homework is too difficult.","My homeworks are too difficult.","My homework are too difficult.","My homeworks is too difficult.","homework 不可數，不加 s，用 is。"],
+ ["Were there any mice in the kitchen?","Was there any mice in the kitchen?","Were there any mouses in the kitchen?","Were there any mouse in the kitchen?","mouse → mice（複數），所以用 Were；any 後面接可數複數。"],
+ ["Both of the heroes are from Taiwan.","Both of the heros are from Taiwan.","Both of the heroes is from Taiwan.","Both of the hero are from Taiwan.","hero → heroes；both 是兩者 → are。"],
+ ["Tom, with his parents, is going to Japan.","Tom, with his parents, are going to Japan.","Tom, with his parent, are going to Japan.","Tom, with his parents, am going to Japan.","with his parents 只是補充，主詞是 Tom → is。"],
+ ["Some of the money is mine.","Some of the money are mine.","Some of the moneys are mine.","Some of the moneys is mine.","money 不可數，some of the money → is。"],
+ ["The children's toys are all over the floor.","The childrens' toys are all over the floor.","The children's toys is all over the floor.","The children's toies are all over the floor.","children 所有格是 children's；toy → toys；複數用 are。"],
+ ["Is there a knife and two forks on the table?","Are there a knife and two forks on the table?","Is there a knives and two forks on the table?","Is there a knife and two fork on the table?","There be 就近原則：a knife 單數 → Is。"],
+ ["The rich are not always happy.","The rich is not always happy.","The riches are not always happy.","The richs are not always happy.","the rich = rich people（一群人），複數用 are。"],
+];
+
+/* ---------- 題庫整理：全部統一成 {s 句子, a 答案, o 選項, zh 中文, ex 解說, k 題型} ---------- */
 const OPTS=["am","is","are","was","were"];
-const CLUES=/(now|today|yesterday|last night|last week|last year|last Sunday|this morning|an hour ago|three years ago)/;
+const WHY={am:"主詞是 I，現在用 am。",is:"一個人或一樣東西，現在用 is。",are:"you 或兩個以上，現在用 are。",was:"I 或單數，過去用 was。",were:"you 或兩個以上，過去用 were。"};
+const NOPL="不可數，沒有複數";
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const BANKS={
+ base:BANK.map(([s,a])=>({k:"be",s,a,o:OPTS,ex:WHY[a]})),
+ be:BE.map(([s,a,zh,ex])=>({k:"be",s,a,zh,ex,o:/^[A-Z]/.test(a)?OPTS.map(cap):OPTS})),
+ there:THERE.map(([s,a,zh,ex,o])=>({k:"be",s,a,zh,ex,o})),
+ pl:PL.map(([w,a,o,ex])=>({k:"pl",w,s:w+" → ___",a,o,ex,mix:1})),
+ noun:NOUN.map(([s,a,o,zh,ex])=>({k:"noun",s,a,o,zh,ex,mix:1})),
+ cmp:CMP.map(([s,a,o,zh,ex])=>({k:"cmp",s,a,o,zh,ex,mix:1})),
+ mix:MIX.map(([a,b,c,d,ex])=>({k:"mix",s:"",a,o:[a,b,c,d],ex,mix:1}))
+};
+const NAMES={base:"基礎 Be 動詞",be:"Be 動詞大考驗",there:"There is / There are",pl:"複數陷阱題",noun:"句中單複數",cmp:"比較級大對決",mix:"找出正確句子"};
+const ASK={be:"選出正確的 be 動詞。句子和中文都沒有過去的意思，就用現在式。",pl:"這個名詞的複數是什麼？小心例外和不可數名詞！",noun:"看句意，選出正確的名詞形式。",cmp:"選出正確的答案，括號裡是原本的形容詞。",mix:"哪一句的文法完全正確？"};
+
 const $=i=>document.getElementById(i);
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const fmt=(s,fill)=>esc(s).replace("___",`<span class="blank">${fill?esc(fill):"&nbsp;"}</span>`).replace(CLUES,'<span class="clue">$1</span>');
+const CLUES=/\b(now|today|yesterday|last night|last weekend|last week|last year|last Sunday|last Friday|this morning|an hour ago|three years ago)\b/;
+const fmt=(q,fill)=>{
+ if(q.k==="mix")return fill?esc(q.a):"";
+ let h=esc(q.s);if(q.k==="be")h=h.replace(CLUES,'<span class="clue">$1</span>');
+ return h.replace("___",`<span class="blank">${fill?esc(fill):"&nbsp;"}</span>`)};
 const speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const sayText=(q,done)=>{
+ if(q.k==="mix")return q.a;
+ if(q.k==="pl")return done&&q.a!==NOPL?q.w+", "+q.a:q.w;
+ return q.s.replace(/\s*\([a-z]+\)/,"").replace("___",done?q.a:"blank")};
+const optsHTML=q=>{
+ const long=q.o.some(o=>o.length>9);
+ return `<div class="opts ${q.k==="mix"?"sent":long?"long":""}">${(q.mix?shuf(q.o):q.o).map(o=>`<button class="en" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`};
 
-/* tabs */
-const tabs=[...document.querySelectorAll('#tabs button')];
-const show=t=>{tabs.forEach(b=>b.classList.toggle('on',b.dataset.t===t));['quiz','race','mem'].forEach(id=>$(id).hidden=id!==t);if(t!=='race')stopRace()};
-tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+/* 最佳紀錄（存在這台裝置） */
+let best={};try{best=JSON.parse(localStorage.getItem("beYardBest")||"{}")||{}}catch(e){}
+const saveBest=(id,v)=>{if(!(v>(best[id]||0)))return false;best[id]=v;try{localStorage.setItem("beYardBest",JSON.stringify(best))}catch(e){}return true};
 
-/* quiz adventure */
-const STAGES=[["草地關","#c6ec9e","選擇題：幫 Tabi 跳過草地上的石頭"],["森林關","#9fd9b4","選擇題：森林裡的貓頭鷹出題了"],["海邊關","#a9dcef","選擇題：抓到魚乾才能過海"],["魔王城堡","#f7b7a3","打字題：自己拼出 be 動詞當咒語，打敗魔王！"]];
+/* ---------- 分頁 ---------- */
+const tabs=[...document.querySelectorAll("#tabs button")];
+let tab="quiz";
+const show=t=>{tab=t;tabs.forEach(b=>b.classList.toggle("on",b.dataset.t===t));["quiz","race","mem"].forEach(id=>$(id).hidden=id!==t);if(t!=="race"&&rT){stopRace();raceIntro()}};
+tabs.forEach(b=>b.addEventListener("click",()=>show(b.dataset.t)));
+
+/* ---------- 冒險闖關 ---------- */
+const MEADOW=["草地關","#c6ec9e"],FOREST=["森林關","#9fd9b4"],BEACH=["海邊關","#a9dcef"],CASTLE=["魔王城堡","#f7b7a3"];
+const SPELL="打字題：自己拼出答案當咒語，打敗魔王！",PICK4="四選一：找出完全正確的句子，打敗魔王！";
+const take=(id,n)=>shuf(BANKS[id]).slice(0,n);
+const canType=q=>q.k!=="mix"&&q.k!=="noun"&&q.a!==NOPL;
+/* 單一主題：15 題三關，最後一關盡量用打字題 */
+const topic=(id,type)=>()=>{let p=take(id,15);if(type){const t=p.filter(canType).slice(0,5);p=[...p.filter(q=>!t.includes(q)),...t.map(q=>({...q,type:1}))]}return p};
+const threeStages=(d,boss)=>[[...MEADOW,d],[...FOREST,"選擇題："+"森林裡的貓頭鷹出題了"],[...CASTLE,boss]];
+const ROUTES=[
+ {id:"base",lv:"基礎",name:"Tabi 基礎冒險",desc:"am / is / are / was / were",hearts:3,
+  stages:[[...MEADOW,"選擇題：幫 Tabi 跳過草地上的石頭"],[...FOREST,"選擇題：森林裡的貓頭鷹出題了"],[...BEACH,"選擇題：抓到魚乾才能過海"],[...CASTLE,SPELL]],
+  make:()=>take("base",20).map((q,i)=>i<15?q:{...q,type:1})},
+ {id:"island",lv:"進階",name:"闖關島綜合挑戰",desc:"六種題型一次走完",hearts:5,
+  stages:[[...MEADOW,"Be 動詞和 There is / are"],[...FOREST,"名詞單複數"],[...BEACH,"比較級"],[...CASTLE,PICK4]],
+  make:()=>[...shuf([...take("be",3),...take("there",2)]),...shuf([...take("pl",2),...take("noun",3)]),...take("cmp",5),...take("mix",5)]},
+ {id:"be",lv:"進階",name:NAMES.be,desc:"就近原則、不可數、集合名詞",hearts:5,stages:threeStages("選擇題：先找出真正的主詞",SPELL),make:topic("be",1)},
+ {id:"there",lv:"進階",name:NAMES.there,desc:"有、沒有、疑問句",hearts:5,stages:threeStages("選擇題：看 be 動詞後面最近的名詞",SPELL),make:topic("there",1)},
+ {id:"pl",lv:"進階",name:NAMES.pl,desc:"例外字、不規則、不可數",hearts:5,stages:threeStages("選擇題：字尾要怎麼變？",SPELL),make:topic("pl",1)},
+ {id:"noun",lv:"進階",name:NAMES.noun,desc:"many、much、each、a dozen",hearts:5,stages:threeStages("選擇題：看數量詞決定單複數","選擇題：最後五題，打敗魔王！"),make:topic("noun",0)},
+ {id:"cmp",lv:"進階",name:NAMES.cmp,desc:"-er、more、不規則 ＋ than",hearts:5,stages:threeStages("選擇題：形容詞變身比較級",SPELL),make:topic("cmp",1)},
+ {id:"mix",lv:"進階",name:NAMES.mix,desc:"四選一，抓出文法錯誤",hearts:5,stages:threeStages("四選一：找出完全正確的句子",PICK4),make:topic("mix",0)}
+];
 const MINI='<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M6 14 L8 2 L16 9Z M24 9 L32 2 L34 14Z" fill="#f7a440" stroke="#2a1d12" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="20" r="13" fill="#f7a440" stroke="#2a1d12" stroke-width="2.5"/><circle cx="15" cy="19" r="2.2" fill="#2a1d12"/><circle cx="25" cy="19" r="2.2" fill="#2a1d12"/><path d="M18 24 q2 2 4 0" stroke="#2a1d12" stroke-width="2" fill="none"/></svg>';
-let Q,qi,qs,wrongs,answered,hearts,marks;
-const newQuiz=()=>{const p=shuf(BANK).slice(0,20);Q=p.map((x,i)=>({s:x[0],a:x[1],type:i<15?'mc':'type'}));qi=0;qs=0;wrongs=[];hearts=3;marks=[];drawQ()};
-const pathHTML=()=>`<div class="path" aria-label="冒險地圖">${Q.map((q,i)=>`<div class="stone ${marks[i]||''} ${i===qi?'here':''} ${i>=15?'boss':''}">${i===qi?MINI:''}${i+1}</div>`).join('')}</div>`;
-const endScreen=(lost)=>{
- const stars=qs>=18?3:qs>=14?2:qs>=10?1:0;
+let R=null,Q=[],qi,qs,wrongs,answered,hearts,marks;
+const routeTotal=r=>r.stages.length*5;
+const menu=()=>{R=null;
+ const btn=r=>`<button class="route" data-r="${r.id}"><b>${r.name}</b><span>${r.desc}</span><em>${routeTotal(r)} 題・${r.hearts} 顆愛心${best[r.id]?`・最佳 ${best[r.id]} 條魚乾`:""}</em></button>`;
+ $("qCard").innerHTML=`<h3 class="lv">基礎路線（國小）</h3><div class="routes">${ROUTES.filter(r=>r.lv==="基礎").map(btn).join("")}</div>
+ <h3 class="lv">進階路線：闖關島（國中）</h3><div class="routes">${ROUTES.filter(r=>r.lv==="進階").map(btn).join("")}</div>`;
+ $("qCard").querySelectorAll(".route").forEach(b=>b.onclick=()=>startRoute(b.dataset.r))};
+const startRoute=id=>{R=ROUTES.find(r=>r.id===id);Q=R.make();qi=0;qs=0;wrongs=[];hearts=R.hearts;marks=[];drawQ();$("quiz").scrollIntoView({block:"start"})};
+const isBoss=i=>i>=Q.length-5;
+const pathHTML=()=>`<div class="path" aria-label="冒險地圖">${Q.map((q,i)=>`<div class="stone ${marks[i]||""} ${i===qi?"here":""} ${isBoss(i)?"boss":""}">${i===qi?MINI:""}${i+1}</div>`).join("")}</div>`;
+const endScreen=lost=>{
+ const n=Q.length,p=qs/n,stars=lost?0:p>=.9?3:p>=.7?2:p>=.5?1:0,rec=saveBest(R.id,qs);
  const msg=lost?"愛心用完了！Tabi 回到起點休息一下，再挑戰一次吧！":stars===3?"打敗魔王！Tabi 抱著一大堆魚乾回家了！":stars===2?"闖關成功！再細心一點就三顆星了！":"闖關成功！看看錯的題目，再挑戰一次會更好！";
- $('qCard').innerHTML=`<div class="result">${pathHTML()}<div class="sub" style="margin:0">${lost?'闖關失敗':'闖關完成'}・收集魚乾</div><div class="big">${qs} / 20</div><div style="font-size:40px;color:var(--orD)" aria-label="${stars} 顆星">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><p style="font-weight:700">${msg}</p><button class="go" id="again">重新冒險（題目會換）</button>${wrongs.length?`<p style="font-weight:700;margin-top:18px">複習錯的題目：</p><ol class="review en">${wrongs.map(w=>`<li>${fmt(w.s,w.a)} <span style="font-family:'Noto Sans TC';color:var(--soft)">（你寫 ${esc(w.you||'空白')}）</span></li>`).join('')}</ol>`:''}</div>`;
- $('again').onclick=newQuiz};
+ $("qCard").innerHTML=`<div class="result">${pathHTML()}<div class="sub" style="margin:0">${R.name}・${lost?"闖關失敗":"闖關完成"}・收集魚乾</div><div class="big">${qs} / ${n}</div><div style="font-size:40px;color:var(--orD)" aria-label="${stars} 顆星">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div><p style="font-weight:700">${rec?"新紀錄！":""}${msg}</p><div class="row" style="justify-content:center"><button class="go" id="again">重新冒險（題目會換）</button><button id="toMenu">選別的路線</button></div>${wrongs.length?`<p style="font-weight:700;margin-top:18px">複習錯的題目：</p><ol class="review">${wrongs.map(w=>`<li><span class="en">${fmt(w.q,w.q.a)}</span><small>你的答案：${esc(w.you||"空白")}。${esc(w.q.ex)}</small></li>`).join("")}</ol>`:""}</div>`;
+ $("again").onclick=()=>startRoute(R.id);$("toMenu").onclick=menu};
 const drawQ=()=>{
- answered=false;const c=$('qCard');
+ answered=false;const c=$("qCard");
  if(hearts<=0)return endScreen(true);
  if(qi>=Q.length)return endScreen(false);
- const q=Q[qi],st=STAGES[Math.floor(qi/5)];
- c.innerHTML=`<div class="stage" style="background:${st[1]}"><div><h3>${st[0]}・第 ${qi%5+1} / 5 題</h3><div style="font-size:15px;font-weight:500">${st[2]}</div></div><div class="hud"><span aria-label="愛心 ${hearts} 顆">${[0,1,2].map(i=>`<span class="heart ${i<hearts?'':'off'}">♥</span>`).join('')}</span><span>魚乾 ${qs}</span></div></div>
+ const q=Q[qi],st=R.stages[Math.floor(qi/5)];
+ c.innerHTML=`<div class="stage" style="background:${st[1]}"><div><h3>${st[0]}・第 ${qi%5+1} / 5 題</h3><div style="font-size:15px;font-weight:500">${st[2]}</div></div><div class="hud"><span aria-label="愛心 ${hearts} 顆">${Array.from({length:R.hearts},(_,i)=>`<span class="heart ${i<hearts?"":"off"}">♥</span>`).join("")}</span><span>魚乾 ${qs}</span></div></div>
  ${pathHTML()}
- <div class="row"><div class="q en" id="qText">${fmt(q.s)}</div><button class="say" id="qSay" aria-label="聽句子">🔊 聽</button></div>
- ${q.type==='mc'?`<div class="opts">${OPTS.map(o=>`<button class="en" data-o="${o}">${o}</button>`).join('')}</div>`:`<form class="row" id="qForm"><label for="qIn" class="sub" style="margin:0">唸出咒語（輸入 be 動詞）：</label><input type="text" id="qIn" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="go">施放！</button></form>`}
- <p class="fb" id="qFb"></p><div id="qNext"></div>`;
- $('qSay').onclick=()=>speak(q.s.replace("___",answered?q.a:"blank"));
- if(q.type==='mc')c.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>check(b.dataset.o,b));
- else{$('qForm').onsubmit=e=>{e.preventDefault();check($('qIn').value.trim().toLowerCase())};$('qIn').focus()}
-};
+ <div class="ask">${q.type?ASK[q.k].replace("選出正確的","打出正確的"):ASK[q.k]}</div>
+ <div class="row"><div class="q en" id="qText">${fmt(q)}</div><button class="say" id="qSay" ${q.k==="mix"?"hidden":""} aria-label="聽英文">🔊 聽</button></div>
+ ${q.zh?`<div class="zh">${esc(q.zh)}</div>`:""}
+ ${q.type?`<form class="row" id="qForm"><label for="qIn" class="sub" style="margin:0">輸入答案：</label><input type="text" id="qIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="go">施放咒語！</button></form>`:optsHTML(q)}
+ <p class="fb" id="qFb" aria-live="polite"></p><div class="row"><span id="qNext"></span><button id="qQuit" class="quiet">換路線</button></div>`;
+ $("qSay").onclick=()=>speak(sayText(q,answered));$("qQuit").onclick=menu;
+ if(q.type){$("qForm").onsubmit=e=>{e.preventDefault();const v=$("qIn").value.trim();if(v)check(v)};$("qIn").focus({preventScroll:true})}
+ else c.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>check(b.dataset.o,b))};
+const norm=s=>s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g," ").trim();
 const check=(ans,btn)=>{
- if(answered)return;answered=true;const q=Q[qi],ok=ans===q.a,fb=$('qFb');
- if(ok){qs++;marks[qi]='ok'}else{hearts--;marks[qi]='no';wrongs.push({s:q.s,a:q.a,you:ans})}
- $('qText').innerHTML=fmt(q.s,q.a);
- if(btn){$('qCard').querySelectorAll('.opts button').forEach(b=>{if(b.dataset.o===q.a)b.classList.add('right');else if(b===btn)b.classList.add('wrong');b.disabled=true})}
- else $('qForm').querySelectorAll('input,button').forEach(x=>x.disabled=true);
- const boss=qi>=15;
- fb.className='fb '+(ok?'ok':'bad');fb.textContent=(ok?(boss?'咒語成功！魔王被打中了！':'答對了！Tabi 拿到一條魚乾。'):`哎呀，少一顆愛心！答案是 ${q.a}。`)+WHY[q.a];
- const lastInStage=qi%5===4&&qi<19;
- $('qNext').innerHTML=`<button class="go" id="nx">${hearts<=0?'看結果':qi===19?'看成績':lastInStage?'前往下一關':'跳到下一顆石頭'}</button>`;$('nx').onclick=()=>{qi++;drawQ()};$('nx').focus();
-};
-$('bankList').innerHTML=BANK.map(b=>`<li>${esc(b[0])} <b>(${b[1]})</b></li>`).join('');
-$('copyBank').onclick=async()=>{const t="Be 動詞練習題\n\n"+BANK.map((b,i)=>`${i+1}. ${b[0]}`).join("\n")+"\n\n答案：\n"+BANK.map((b,i)=>`${i+1}. ${b[1]}`).join("  ");try{await navigator.clipboard.writeText(t);$('copyMsg').textContent="已複製，可以貼到 Word 或 Google 文件。"}catch(e){$('copyMsg').textContent="這個瀏覽器不能自動複製，請直接選取下面的題目。"}};
+ if(answered)return;answered=true;const q=Q[qi],ok=norm(ans)===norm(q.a),fb=$("qFb");
+ if(ok){qs++;marks[qi]="ok"}else{hearts--;marks[qi]="no";wrongs.push({q,you:ans})}
+ if(q.k!=="mix")$("qText").innerHTML=fmt(q,q.a);
+ $("qSay").hidden=false;
+ if(btn)$("qCard").querySelectorAll(".opts button").forEach(b=>{if(b.dataset.o===q.a)b.classList.add("right");else if(b===btn)b.classList.add("wrong");b.disabled=true});
+ else $("qForm").querySelectorAll("input,button").forEach(x=>x.disabled=true);
+ fb.className="fb "+(ok?"ok":"bad");
+ fb.textContent=(ok?(isBoss(qi)?"咒語成功！魔王被打中了！":"答對了！Tabi 拿到一條魚乾。"):`哎呀，少一顆愛心！${q.k==="mix"?"正確的句子是綠色那一句。":"答案是「"+q.a+"」。"}`)+q.ex;
+ const last=qi===Q.length-1;
+ $("qNext").innerHTML=`<button class="go" id="nx">${hearts<=0?"看結果":last?"看成績":qi%5===4?"前往下一關":"跳到下一顆石頭"}</button>`;
+ $("nx").onclick=()=>{qi++;drawQ()};$("nx").focus()};
 
-/* race */
-let rT=null,rLeft=60,rScore=0,rStreak=0,rQ=null,rPool=[];
+/* ---------- 教師專區 ---------- */
+const LET="ABCDE";
+const paperOpts=(q,i)=>{if(!q.mix)return null;const r=(i*3+1)%q.o.length,s=[...q.o].sort();return [...s.slice(r),...s.slice(0,r)]};
+const paper=id=>BANKS[id].map((q,i)=>{const o=paperOpts(q,i);return {t:q.k==="mix"?"選出正確的句子：":q.s,zh:q.zh,o,ans:o?LET[o.indexOf(q.a)]+"（"+q.a+"）":q.a}});
+$("bankSel").innerHTML=Object.keys(BANKS).map(k=>`<option value="${k}">${NAMES[k]}（${BANKS[k].length} 題）</option>`).join("");
+const drawBank=()=>{$("copyMsg").textContent="";$("bankList").innerHTML=paper($("bankSel").value).map(p=>`<li>${esc(p.t)}${p.o?`<br><small>${p.o.map((x,j)=>`(${LET[j]}) ${esc(x)}`).join("　")}</small>`:""} <b>${esc(p.ans)}</b></li>`).join("")};
+$("bankSel").onchange=drawBank;drawBank();
+$("copyBank").onclick=async()=>{const id=$("bankSel").value,P=paper(id);
+ const t=NAMES[id]+" 練習題\n\n"+P.map((p,i)=>`${i+1}. ${p.t}${p.zh?" "+p.zh:""}${p.o?"\n   "+p.o.map((x,j)=>`(${LET[j]}) ${x}`).join("  "):""}`).join("\n")+"\n\n答案：\n"+P.map((p,i)=>`${i+1}. ${p.ans}`).join("\n");
+ try{await navigator.clipboard.writeText(t);$("copyMsg").textContent="已複製，可以貼到 Word 或 Google 文件。"}catch(e){$("copyMsg").textContent="這個瀏覽器不能自動複製，請直接選取下面的題目。"}};
+
+/* ---------- 時光機搶答 ---------- */
+const RACE={base:["基礎",()=>BANKS.base],adv:["進階",()=>[...BANKS.be,...BANKS.there,...BANKS.pl,...BANKS.noun,...BANKS.cmp]]};
+let rT=null,rLv="base",rLeft=60,rScore=0,rStreak=0,rQ=null,rPool=[];
 const stopRace=()=>{if(rT){clearInterval(rT);rT=null}};
-const raceIntro=()=>{$('rBody').innerHTML=`<p class="q" style="font-size:22px">準備好了嗎？看句子裡的<span class="clue">時間提示</span>，選對 be 動詞！</p><button class="go" id="rGo">開始 60 秒挑戰</button>`;$('rGo').onclick=startRace};
-const startRace=()=>{stopRace();rLeft=60;rScore=0;rStreak=0;rPool=[];upd();nextR();rT=setInterval(()=>{rLeft--;upd();if(rLeft<=0)endRace()},1000)};
-const upd=()=>{$('rTime').textContent=rLeft;$('rScore').textContent=rScore;$('rStreak').textContent=rStreak;const tr=$('rCat').parentElement.clientWidth-150;$('rCat').style.left=Math.min(1,rScore/200)*Math.max(0,tr)+'px'};
-const nextR=()=>{if(!rPool.length)rPool=shuf(BANK);rQ=rPool.pop();$('rBody').innerHTML=`<div class="q en">${fmt(rQ[0])}</div><div class="opts">${OPTS.map(o=>`<button class="en" data-o="${o}">${o}</button>`).join('')}</div><p class="fb" id="rFb"></p>`;$('rBody').querySelectorAll('.opts button').forEach(b=>b.onclick=()=>pickR(b))};
-const pickR=b=>{if(!rT)return;const ok=b.dataset.o===rQ[1];$('rBody').querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.o===rQ[1])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+const lvBtns=()=>`<div class="row" style="margin-bottom:14px">${Object.entries(RACE).map(([k,v])=>`<button data-lv="${k}" class="${k===rLv?"on":""}" aria-pressed="${k===rLv}">${v[0]}題庫${best["race_"+k]?`・最佳 ${best["race_"+k]} 分`:""}</button>`).join("")}</div>`;
+const bindLv=()=>{$("rBody").querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{rLv=b.dataset.lv;raceIntro()});$("rGo").onclick=startRace};
+const raceIntro=()=>{$("rBody").innerHTML=`${lvBtns()}<p class="q" style="font-size:22px">${rLv==="base"?'準備好了嗎？看句子裡的<span class="clue">時間提示</span>，選對 be 動詞！':"準備好了嗎？Be 動詞、單複數和比較級會混在一起出現！"}</p><button class="go" id="rGo">開始 60 秒挑戰</button>`;bindLv()};
+const startRace=()=>{stopRace();rLeft=60;rScore=0;rStreak=0;rPool=[];upd();rT=setInterval(()=>{rLeft--;upd();if(rLeft<=0)endRace()},1000);nextR()};
+const upd=()=>{$("rTime").textContent=rLeft;$("rScore").textContent=rScore;$("rStreak").textContent=rStreak;const tr=$("rCat").parentElement.clientWidth-150;$("rCat").style.left=Math.min(1,rScore/200)*Math.max(0,tr)+"px"};
+const nextR=()=>{if(!rPool.length)rPool=shuf(RACE[rLv][1]());rQ=rPool.pop();$("rBody").innerHTML=`<div class="q en">${fmt(rQ)}</div>${rQ.zh?`<div class="zh">${esc(rQ.zh)}</div>`:""}${optsHTML(rQ)}<p class="fb" id="rFb" aria-live="polite"></p>`;$("rBody").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>pickR(b))};
+const pickR=b=>{if(!rT||b.disabled)return;const q=rQ,run=rT,ok=b.dataset.o===q.a;$("rBody").querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(x.dataset.o===q.a)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
  if(ok){rStreak++;rScore+=10+(rStreak>=3?5:0)}else rStreak=0;upd();
- const fb=$('rFb');fb.className='fb '+(ok?'ok':'bad');fb.textContent=ok?(rStreak>=3?`連續 ${rStreak} 題！額外 +5`:'答對 +10'):'答案是 '+rQ[1]+'：'+WHY[rQ[1]];
- setTimeout(()=>{if(rT)nextR()},ok?600:1400)};
-const endRace=()=>{stopRace();upd();$('rBody').innerHTML=`<div class="result"><div class="sub" style="margin:0">時間到！</div><div class="big">${rScore} 分</div><p style="font-weight:700">${rScore>=200?'Tabi 吃到魚乾了！':'再玩一次，幫 Tabi 走到魚乾那裡！'}</p><button class="go" id="rGo">再玩一次</button></div>`;$('rGo').onclick=startRace};
+ const fb=$("rFb");fb.className="fb "+(ok?"ok":"bad");fb.textContent=ok?(rStreak>=3?`連續 ${rStreak} 題！額外 +5`:"答對 +10"):"答案是「"+q.a+"」。"+q.ex;
+ setTimeout(()=>{if(rT===run)nextR()},ok?600:rLv==="base"?1400:2400)};
+const endRace=()=>{stopRace();upd();const rec=saveBest("race_"+rLv,rScore);$("rBody").innerHTML=`<div class="result"><div class="sub" style="margin:0">時間到！${rec?"新紀錄！":""}</div><div class="big">${rScore} 分</div><p style="font-weight:700">${rScore>=200?"Tabi 吃到魚乾了！":"再玩一次，幫 Tabi 走到魚乾那裡！"}</p></div>${lvBtns()}<button class="go" id="rGo">再玩一次</button>`;bindLv()};
 raceIntro();
 
-/* memory */
+/* ---------- 翻牌配對 ---------- */
 const SUBJ=[["I","am","was"],["You","are","were"],["He","is","was"],["We","are","were"],["It","is","was"],["They","are","were"],["She","is","was"]];
-let mCards,mOpen,mMoves,mDone,mLock;
-const newMem=()=>{const s=shuf(SUBJ).slice(0,6);mCards=shuf(s.flatMap(x=>[{k:x[0],t:x[0]+" "+x[1],tag:"現在"},{k:x[0],t:x[0]+" "+x[2],tag:"過去"}]));mOpen=[];mMoves=0;mDone=new Set();mLock=false;$('mFb').textContent='';drawMem()};
-const drawMem=()=>{$('mGrid').innerHTML=mCards.map((c,i)=>{const up=mOpen.includes(i)||mDone.has(c.k);return `<button data-i="${i}" class="${mDone.has(c.k)?'done':up?'open':''}" aria-label="${up?esc(c.t):'蓋著的牌'}">${up?`${esc(c.t)}<span class="tag">${c.tag}</span>`:'?'}</button>`}).join('');
- $('mGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>flip(+b.dataset.i));$('mMoves').textContent='翻牌次數：'+mMoves;$('mLeft').textContent='剩下 '+(6-mDone.size)+' 對'};
-const flip=i=>{const c=mCards[i];if(mLock||mDone.has(c.k)||mOpen.includes(i))return;mOpen.push(i);speak(c.t);
- if(mOpen.length===2){mMoves++;const [a,b]=mOpen.map(x=>mCards[x]);
-  if(a.k===b.k){mDone.add(a.k);mOpen=[];$('mFb').className='fb ok';$('mFb').textContent=`配對成功！${a.k} 現在用 ${SUBJ.find(s=>s[0]===a.k)[1]}，過去用 ${SUBJ.find(s=>s[0]===a.k)[2]}。`;if(mDone.size===6)$('mFb').textContent=`全部完成！你只翻了 ${mMoves} 次。按「重新洗牌」再玩一次。`}
-  else{mLock=true;$('mFb').className='fb bad';$('mFb').textContent='主詞不一樣，再記一下位置！';setTimeout(()=>{mOpen=[];mLock=false;drawMem()},1100)}}
+const uniq=a=>[...new Map(a.map(x=>[x.a,x])).values()];
+const DECKS={
+ be:{name:"現在 ↔ 過去",tags:["現在","過去"],hint:'把「現在」和「過去」配成一對，例如 <b class="en">I am</b> ↔ <b class="en">I was</b>。主詞一樣就配對成功！',
+  pairs:SUBJ.map(x=>({a:x[0]+" "+x[1],b:x[0]+" "+x[2]}))},
+ pl:{name:"單數 ↔ 複數",tags:["單數","複數"],hint:'把單數和複數配成一對，例如 <b class="en">wolf</b> ↔ <b class="en">wolves</b>。',
+  pairs:uniq(BANKS.pl.filter(q=>q.a!==NOPL&&q.a!==q.w).map(q=>({a:q.w,b:q.a})))},
+ cmp:{name:"原級 ↔ 比較級",tags:["原級","比較級"],hint:'把形容詞和它的比較級配成一對，例如 <b class="en">big</b> ↔ <b class="en">bigger</b>。',
+  pairs:uniq(BANKS.cmp.flatMap(q=>{const m=q.s.match(/\(([a-z]+)\)/);return m?[{a:m[1],b:q.a.replace(/ than$/,"")}]:[]}))}
+};
+let mId="be",mCards,mOpen,mMoves,mDone,mLock,mT;
+const newMem=()=>{clearTimeout(mT);const d=DECKS[mId];mCards=shuf(shuf(d.pairs).slice(0,6).flatMap(p=>[{p,t:p.a,tag:d.tags[0]},{p,t:p.b,tag:d.tags[1]}]));mOpen=[];mMoves=0;mDone=new Set();mLock=false;$("mFb").textContent="";$("mHint").innerHTML=d.hint;
+ $("mDecks").innerHTML=Object.entries(DECKS).map(([k,v])=>`<button data-d="${k}" class="${k===mId?"on":""}" aria-pressed="${k===mId}">${v.name}</button>`).join("");
+ $("mDecks").querySelectorAll("button").forEach(b=>b.onclick=()=>{mId=b.dataset.d;newMem()});drawMem()};
+const drawMem=()=>{$("mGrid").innerHTML=mCards.map((c,i)=>{const dn=mDone.has(c.p),up=mOpen.includes(i)||dn;return `<button data-i="${i}" class="${dn?"done":up?"open":""} ${c.t.length>9?"sm":""}" aria-label="${up?esc(c.t):"蓋著的牌"}">${up?`${esc(c.t)}<span class="tag">${c.tag}</span>`:"?"}</button>`}).join("");
+ $("mGrid").querySelectorAll("button").forEach(b=>b.onclick=()=>flip(+b.dataset.i));$("mMoves").textContent="翻牌次數："+mMoves;$("mLeft").textContent="剩下 "+(6-mDone.size)+" 對"};
+const flip=i=>{const c=mCards[i];if(mLock||mDone.has(c.p)||mOpen.includes(i))return;mOpen.push(i);speak(c.t);
+ if(mOpen.length===2){mMoves++;const [a,b]=mOpen.map(x=>mCards[x]),d=DECKS[mId];
+  if(a.p===b.p){mDone.add(a.p);mOpen=[];$("mFb").className="fb ok";$("mFb").textContent=mDone.size===6?`全部完成！你只翻了 ${mMoves} 次。按「重新洗牌」再玩一次。`:`配對成功！${d.tags[0]} ${a.p.a}，${d.tags[1]} ${a.p.b}。`}
+  else{mLock=true;$("mFb").className="fb bad";$("mFb").textContent="這兩張不是一對，再記一下位置！";mT=setTimeout(()=>{mOpen=[];mLock=false;drawMem()},1100)}}
  drawMem()};
-$('mNew').onclick=newMem;newMem();
+$("mNew").onclick=newMem;newMem();
 
-newQuiz();
+/* 電腦可用數字鍵 1～5 作答 */
+document.addEventListener("keydown",e=>{
+ if(!/^[1-5]$/.test(e.key)||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT/.test(e.target.tagName))return;
+ const box=tab==="quiz"?$("qCard"):tab==="race"?$("rBody"):null;const b=box&&box.querySelectorAll(".opts button")[+e.key-1];if(b&&!b.disabled)b.click()});
+
+menu();
 }
 </script>
 </body>
